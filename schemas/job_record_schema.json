@@ -1,0 +1,266 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FieldCaptureJobRecord",
+  "description": "Structured job record and draft estimate output generated from hands-free AI glasses walk-through",
+  "type": "object",
+  "required": [
+    "job_id",
+    "metadata",
+    "session_lifecycle",
+    "captures",
+    "draft_line_items",
+    "summary"
+  ],
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "pattern": "^JOB-[0-9]{4}-[A-Z0-9]{6}$"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["created_at", "technician_id", "property_address", "device_info"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" },
+        "technician_id": { "type": "string" },
+        "property_address": { "type": "string" },
+        "device_info": {
+          "type": "object",
+          "required": ["sdk_version", "mock_device_kit_active", "audio_source"],
+          "properties": {
+            "device_model": { "type": "string" },
+            "sdk_version": { "type": "string" },
+            "mock_device_kit_active": { "type": "boolean" },
+            "audio_source": {
+              "type": "string",
+              "enum": ["phone_mic_fallback", "glasses_in_stream_pcm", "glasses_hfp_bluetooth"]
+            },
+            "audio_fallback_reason": { "type": "string" }
+          }
+        },
+        "connectivity_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["timestamp", "event"],
+            "properties": {
+              "timestamp": { "type": "string", "format": "date-time" },
+              "event": {
+                "type": "string",
+                "enum": ["online", "disconnected", "reconnected", "offline_queued", "sync_flushed"]
+              },
+              "details": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "session_lifecycle": {
+      "type": "object",
+      "required": ["status", "started_at"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "completed", "recovered_after_disconnect"]
+        },
+        "started_at": { "type": "string", "format": "date-time" },
+        "ended_at": { "type": "string", "format": "date-time" },
+        "pauses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["paused_at", "reason"],
+            "properties": {
+              "paused_at": { "type": "string", "format": "date-time" },
+              "resumed_at": { "type": "string", "format": "date-time" },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "disconnect_recoveries": { "type": "integer" }
+      }
+    },
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "capture_id",
+          "timestamp",
+          "command_type",
+          "voice_transcript",
+          "quality_check",
+          "extracted_data",
+          "sync_status"
+        ],
+        "properties": {
+          "capture_id": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "command_type": {
+            "type": "string",
+            "enum": ["capture_nameplate", "capture_damage", "note"]
+          },
+          "voice_transcript": { "type": "string" },
+          "audio_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "frame_uri": { "type": "string" },
+          "quality_check": {
+            "type": "object",
+            "required": ["passed", "blur_variance", "mean_luminance", "framing_score"],
+            "properties": {
+              "passed": { "type": "boolean" },
+              "blur_variance": { "type": "number" },
+              "mean_luminance": { "type": "number" },
+              "framing_score": { "type": "number" },
+              "retake_required": { "type": "boolean" },
+              "retake_reason": { "type": ["string", "null"] },
+              "technician_audio_feedback": { "type": "string" }
+            }
+          },
+          "extracted_data": {
+            "type": "object",
+            "properties": {
+              "nameplate": {
+                "type": "object",
+                "properties": {
+                  "make": {
+                    "type": "object",
+                    "properties": {
+                      "value": { "type": "string" },
+                      "confidence": { "type": "number" }
+                    }
+                  },
+                  "model": {
+                    "type": "object",
+                    "properties": {
+                      "value": { "type": "string" },
+                      "confidence": { "type": "number" }
+                    }
+                  },
+                  "serial_number": {
+                    "type": "object",
+                    "properties": {
+                      "value": { "type": "string" },
+                      "confidence": { "type": "number" }
+                    }
+                  },
+                  "manufacture_date": {
+                    "type": "object",
+                    "properties": {
+                      "value": { "type": "string" },
+                      "confidence": { "type": "number" }
+                    }
+                  },
+                  "equipment_type": { "type": "string" },
+                  "electrical_rating": { "type": "string" }
+                }
+              },
+              "damage": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "object",
+                    "properties": {
+                      "value": { "type": "string" },
+                      "confidence": { "type": "number" }
+                    }
+                  },
+                  "surface": {
+                    "type": "object",
+                    "properties": {
+                      "value": { "type": "string" },
+                      "confidence": { "type": "number" }
+                    }
+                  },
+                  "damage_type": {
+                    "type": "object",
+                    "properties": {
+                      "value": { "type": "string" },
+                      "confidence": { "type": "number" }
+                    }
+                  },
+                  "rough_size": {
+                    "type": "object",
+                    "properties": {
+                      "value": { "type": "string" },
+                      "confidence": { "type": "number" },
+                      "estimated_sqft": { "type": "number" },
+                      "width_ft": { "type": "number" },
+                      "height_ft": { "type": "number" },
+                      "estimation_method": { "type": "string" }
+                    }
+                  }
+                }
+              },
+              "note": {
+                "type": "object",
+                "properties": {
+                  "free_text": { "type": "string" },
+                  "observation_type": { "type": "string" },
+                  "affected_material": { "type": "string" },
+                  "severity": { "type": "string" },
+                  "recommended_action": { "type": "string" },
+                  "confidence": { "type": "number" }
+                }
+              }
+            }
+          },
+          "sync_status": {
+            "type": "string",
+            "enum": ["synced_online", "queued_offline", "flushed_on_reconnect"]
+          }
+        }
+      }
+    },
+    "draft_line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "line_item_id",
+          "code",
+          "description",
+          "quantity",
+          "unit",
+          "unit_price_usd",
+          "total_price_usd",
+          "derived_from_captures",
+          "rationale"
+        ],
+        "properties": {
+          "line_item_id": { "type": "string" },
+          "code": { "type": "string" },
+          "description": { "type": "string" },
+          "quantity": { "type": "number" },
+          "unit": { "type": "string" },
+          "unit_price_usd": { "type": "number" },
+          "total_price_usd": { "type": "number" },
+          "derived_from_captures": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "rationale": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_captures",
+        "nameplates_captured",
+        "damage_areas_captured",
+        "notes_recorded",
+        "estimated_total_usd",
+        "quality_pass_rate_pct"
+      ],
+      "properties": {
+        "total_captures": { "type": "integer" },
+        "retakes_triggered": { "type": "integer" },
+        "nameplates_captured": { "type": "integer" },
+        "damage_areas_captured": { "type": "integer" },
+        "notes_recorded": { "type": "integer" },
+        "quality_pass_rate_pct": { "type": "number" },
+        "estimated_total_usd": { "type": "number" }
+      }
+    }
+  }
+}

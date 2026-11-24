@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "catalog_description": "FieldCapture Standard Water & Property Mitigation Line-Item Catalog",
+  "line_items": [
+    {
+      "code": "WTR-EXT-01",
+      "category": "Water Extraction",
+      "description": "Water extraction from hard surfaces / subfloor (Cat 1 clean water)",
+      "unit": "sq ft",
+      "unit_price_usd": 0.58,
+      "trigger_rules": ["surface == 'floor'", "damage_type == 'water_pooling'", "severity == 'mild' | 'moderate'"]
+    },
+    {
+      "code": "WTR-EXT-02",
+      "category": "Water Extraction",
+      "description": "Extraction of contaminated water (Cat 2 gray water / Cat 3 black water)",
+      "unit": "sq ft",
+      "unit_price_usd": 0.95,
+      "trigger_rules": ["surface == 'floor'", "damage_type == 'contaminated_water' | 'sewage_backup'"]
+    },
+    {
+      "code": "DRY-TEAR-01",
+      "category": "Demolition",
+      "description": "Tear out wet drywall and batt insulation up to 4ft flood cut, bag for disposal",
+      "unit": "linear ft",
+      "unit_price_usd": 14.75,
+      "trigger_rules": ["surface == 'wall'", "damage_type in ['water_stain', 'delamination', 'bulging']", "height_ft >= 1.0"]
+    },
+    {
+      "code": "DRY-INST-01",
+      "category": "Reconstruction",
+      "description": "Hang, tape, float and finish 1/2\" drywall ready for paint",
+      "unit": "sq ft",
+      "unit_price_usd": 3.85,
+      "trigger_rules": ["drywall_replacement_needed == true"]
+    },
+    {
+      "code": "BASE-REM-01",
+      "category": "Demolition",
+      "description": "Detach and haul away water-swollen MDF/wood baseboard trim",
+      "unit": "linear ft",
+      "unit_price_usd": 1.95,
+      "trigger_rules": ["surface == 'wall'", "room != null", "damage_type in ['water_stain', 'delamination']"]
+    },
+    {
+      "code": "FLR-SUB-DRY",
+      "category": "Treatment",
+      "description": "Apply EPA-registered anti-microbial biocide spray to exposed framing & subfloor",
+      "unit": "sq ft",
+      "unit_price_usd": 0.42,
+      "trigger_rules": ["surface in ['floor', 'subfloor', 'wall_cavity']", "damage_type in ['water_stain', 'moisture', 'soft_subfloor']"]
+    },
+    {
+      "code": "FLR-SUB-REP",
+      "category": "Reconstruction",
+      "description": "Cut out and replace degraded 3/4\" OSB/plywood subfloor",
+      "unit": "sq ft",
+      "unit_price_usd": 11.20,
+      "trigger_rules": ["observation_type == 'soft_subfloor' | 'structural_decay'", "surface == 'subfloor'"]
+    },
+    {
+      "code": "DEHU-XL-DAY",
+      "category": "Drying Equipment",
+      "description": "Commercial Low-Grain Refrigerant (LGR) Dehumidifier (setup + 3-day runtime allowance)",
+      "unit": "unit-day",
+      "unit_price_usd": 145.00,
+      "trigger_rules": ["damage_count > 0", "water_damage_present == true"]
+    },
+    {
+      "code": "AIR-MOVR-DAY",
+      "category": "Drying Equipment",
+      "description": "Axial / Centrifugal High-Velocity Air Mover (air scrubber/fan) daily rental",
+      "unit": "unit-day",
+      "unit_price_usd": 42.00,
+      "trigger_rules": ["damage_count > 0", "linear_ft_drying >= 10"]
+    },
+    {
+      "code": "APP-DET-DISC",
+      "category": "Appliance Handling",
+      "description": "Safely disconnect, drain, detach and stage appliance (water heater / dishwasher / laundry)",
+      "unit": "unit",
+      "unit_price_usd": 185.00,
+      "trigger_rules": ["nameplate_captured == true", "equipment_type in ['water_heater', 'dishwasher', 'washing_machine']"]
+    },
+    {
+      "code": "APP-INSP-REC",
+      "category": "Inspection & Testing",
+      "description": "Appliance diagnostic certification: age, serial check and mechanical catastrophic leak verify",
+      "unit": "unit",
+      "unit_price_usd": 95.00,
+      "trigger_rules": ["nameplate_captured == true"]
+    },
+    {
+      "code": "CEIL-TEAR-01",
+      "category": "Demolition",
+      "description": "Tear down sagging / water-damaged drywall ceiling and wet insulation, bag for disposal",
+      "unit": "sq ft",
+      "unit_price_usd": 5.40,
+      "trigger_rules": ["surface == 'ceiling'", "damage_type in ['sagging', 'water_stain', 'leak_ring']"]
+    },
+    {
+      "code": "MOLD-REM-ENC",
+      "category": "Remediation",
+      "description": "Polyethylene dust containment barrier & negative air HEPA filtration setup",
+      "unit": "room",
+      "unit_price_usd": 320.00,
+      "trigger_rules": ["observation_type == 'mold_growth' | 'black_spores'", "severity == 'severe'"]
+    },
+    {
+      "code": "PT-SEAL-PRM",
+      "category": "Finishing",
+      "description": "Apply shellac-based water/smoke stain-blocking primer sealant to wall/framing",
+      "unit": "sq ft",
+      "unit_price_usd": 1.15,
+      "trigger_rules": ["damage_type == 'water_stain'", "surface in ['wall', 'ceiling']"]
+    }
+  ]
+}
