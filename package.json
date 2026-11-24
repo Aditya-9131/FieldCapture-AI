@@ -5,8 +5,9 @@
   "main": "runner/server.js",
   "scripts": {
     "start": "node runner/server.js",
-    "test": "node eval/run_eval.js",
-    "eval": "node eval/run_eval.js",
+    "test": "node test/run_all_tests.js && node eval/run_eval.js",
+    "test:unit": "node test/run_all_tests.js",
+    "test:eval": "node eval/run_eval.js",
     "stretch:size": "node stretch/size_without_depth/estimator.js"
   },
   "keywords": [

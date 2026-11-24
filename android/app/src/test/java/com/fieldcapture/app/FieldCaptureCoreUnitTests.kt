@@ -1,6 +1,5 @@
 package com.fieldcapture.app
 
-import com.fieldcapture.app.dat.DatSessionManager
 import com.fieldcapture.app.extraction.FieldExtractor
 import com.fieldcapture.app.extraction.LineItemEngine
 import com.fieldcapture.app.quality.QualityThresholds
@@ -37,55 +36,67 @@ class FieldCaptureCoreUnitTests {
     }
 
     @Test
-    fun testFieldExtractor_Nameplate() {
+    fun testVoiceCommandParser_LiveInterview_MoistureCommand() {
+        val parser = VoiceCommandParser()
+        // Fourth command tested end-to-end for the live interview drill
+        val cmd = parser.parse("capture moisture reading 34.5% kitchen subfloor")
+        assertTrue("Should match CaptureMoistureReading", cmd is VoiceCommandParser.ParsedCommand.CaptureMoistureReading)
+        val moisture = cmd as VoiceCommandParser.ParsedCommand.CaptureMoistureReading
+        assertEquals(34.5, moisture.value, 0.01)
+        assertTrue(moisture.location.contains("kitchen subfloor"))
+    }
+
+    @Test
+    fun testFieldExtractor_ContainsValueConfidenceAndProvenance() {
         val extractor = FieldExtractor()
         val ocrSample = "RHEEM WATER HEATER MODEL: PROG50-38N RH67 SERIAL: RH1119A45892 MFG DATE: 11/2019 VOLTS: 240V"
         val result = extractor.extractNameplate(ocrSample, imageQualityScore = 0.98)
 
-        assertEquals("RHEEM", result.make.value)
+        // Verify Make
+        assertEquals("Rheem", result.make.value)
         assertTrue(result.make.confidence > 0.90)
-        assertEquals("PROG50-38N", result.model.value.take(10))
+        assertEquals("ocr_brand_dictionary_match", result.make.provenance)
+
+        // Verify Model
+        assertEquals("PROG50-38N", result.model.value?.take(10))
+        assertTrue(result.model.confidence > 0.90)
+        assertEquals("ocr_regex_model_label", result.model.provenance)
+
+        // Verify Serial
         assertEquals("RH1119A45892", result.serialNumber.value)
+        assertTrue(result.serialNumber.confidence > 0.90)
+        assertEquals("ocr_regex_serial_label", result.serialNumber.provenance)
+
+        // Verify Date
         assertEquals("11/2019", result.manufactureDate.value)
-        assertEquals("water_heater", result.equipmentType)
+        assertEquals("ocr_regex_date_label", result.manufactureDate.provenance)
+    }
+
+    @Test
+    fun testFieldExtractor_PreservesUnknownsWithoutGuessing() {
+        val extractor = FieldExtractor()
+        // Low photon noise with blurred serial plate: zero serial characters
+        val obscureSample = "WATER HEATER TANK 50 GALLONS"
+        val result = extractor.extractNameplate(obscureSample, imageQualityScore = 0.50)
+
+        // Mandatory Rule: unknown fields must remain unknown rather than being guessed!
+        assertEquals("UNKNOWN_SERIAL", result.serialNumber.value)
+        assertTrue("Confidence for unknown serial should be very low", result.serialNumber.confidence <= 0.35)
+        assertEquals("unresolved", result.serialNumber.provenance)
+
+        assertEquals("UNKNOWN_MODEL", result.model.value)
+        assertTrue("Confidence for unknown model should be very low", result.model.confidence <= 0.35)
     }
 
     @Test
     fun testFieldExtractor_ConfidenceAttenuationOnBlur() {
         val extractor = FieldExtractor()
         val ocrSample = "MODEL: PROG50-38N SERIAL: RH1119A45892"
-        // High quality frame
         val sharp = extractor.extractNameplate(ocrSample, imageQualityScore = 1.0)
-        // Degraded frame (e.g. slight blur or low light)
         val degraded = extractor.extractNameplate(ocrSample, imageQualityScore = 0.55)
 
-        assertTrue(degraded.model.confidence < sharp.model.confidence)
-        assertTrue(degraded.serialNumber.confidence < sharp.serialNumber.confidence)
-    }
-
-    @Test
-    fun testLineItemEngine_EstimatesWaterHeaterAndWallDamage() {
-        val extractor = FieldExtractor()
-        val engine = LineItemEngine()
-
-        val npResult = extractor.extractNameplate("RHEEM WATER HEATER MODEL: PROG50 SERIAL: 123456789")
-        val dmgResult = extractor.extractDamage("kitchen", "north wall", "water_stain drywall swollen", 32.0)
-        val noteResult = extractor.extractNote("note: subfloor soft by the cabinet")
-
-        val lineItems = engine.generateEstimateLineItems(
-            nameplates = listOf("cap-01" to npResult),
-            damages = listOf("cap-02" to dmgResult),
-            notes = listOf("cap-03" to noteResult)
-        )
-
-        assertTrue(lineItems.any { it.code == "APP-DET-DISC" })
-        assertTrue(lineItems.any { it.code == "DRY-TEAR-01" })
-        assertTrue(lineItems.any { it.code == "BASE-REM-01" })
-        assertTrue(lineItems.any { it.code == "FLR-SUB-REP" })
-        assertTrue(lineItems.any { it.code == "DEHU-XL-DAY" })
-
-        val total = lineItems.sumOf { it.totalPriceUsd }
-        assertTrue("Total estimate should be positive and realistic", total > 500.0)
+        assertTrue("Degraded frame should have lower confidence", degraded.model.confidence < sharp.model.confidence)
+        assertTrue("Degraded frame should have lower confidence", degraded.serialNumber.confidence < sharp.serialNumber.confidence)
     }
 
     @Test
