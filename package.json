@@ -8,7 +8,8 @@
     "test": "node test/run_all_tests.js && node eval/run_eval.js",
     "test:unit": "node test/run_all_tests.js",
     "test:eval": "node eval/run_eval.js",
-    "stretch:size": "node stretch/size_without_depth/estimator.js"
+    "stretch:size": "node stretch/size_without_depth/estimator.js",
+    "verify:android": "node scripts/verify_android_build.js"
   },
   "keywords": [
     "meta-wearables",
