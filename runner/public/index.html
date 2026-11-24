@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FieldCapture | DAT 1.0 Hands-Free AI Glasses</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="glasses-icon">👓</div>
+        <div>
+          <h1>FieldCapture <span class="tag">DAT 1.0</span></h1>
+          <p class="subtitle">Hands-Free Water Damage Walk-Through & Estimation</p>
+        </div>
+      </div>
+      
+      <div class="status-indicators">
+        <div class="status-pill" id="devicePill">
+          <span class="dot green"></span>
+          <span>MockDeviceKit: Paired & Donned</span>
+        </div>
+        <div class="status-pill" id="sessionPill">
+          <span class="dot green"></span>
+          <span>Session: <strong id="sessionStateText">STARTED</strong></span>
+        </div>
+        <div class="status-pill" id="networkPill">
+          <span class="dot green"></span>
+          <span id="networkText">ONLINE</span>
+        </div>
+        <div class="status-pill fallback" title="MockDeviceKit does not support bidirectional HFP audio stream; automatically routed to phone microphone.">
+          <span>🎤 Phone Mic (Auto-Fallback)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Technician Quick Actions Bar -->
+    <section class="toolbar">
+      <div class="action-group">
+        <button id="btnPauseResume" class="btn btn-secondary">⏸️ Pause Walk</button>
+        <button id="btnDropSignal" class="btn btn-danger">⚡ Simulate Drop-off & Recovery</button>
+        <button id="btnToggleNetwork" class="btn btn-warning">📶 Toggle Attic Dead-Zone (Offline)</button>
+      </div>
+      <div class="action-group right">
+        <button id="btnExportJson" class="btn btn-primary">📄 Export JSON Job Record</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="grid-layout">
+      <!-- Left: Glasses Camera POV & Voice Input -->
+      <section class="card camera-card">
+        <div class="card-header">
+          <h2>🕶️ Glasses Point-of-View (Mock Device Feed)</h2>
+          <div class="feed-selector">
+            <label>Feed:</label>
+            <select id="feedSourceSelect">
+              <option value="webcam">Device Camera (Phone/Webcam)</option>
+              <option value="test_nameplate" selected>Sample 1: Water Heater Nameplate</option>
+              <option value="test_damage">Sample 2: Kitchen Wet Drywall</option>
+              <option value="test_subfloor">Sample 3: Soft Subfloor by Cabinet</option>
+              <option value="test_blur">Sample 4: Blurry Frame (Failure Test)</option>
+              <option value="test_dark">Sample 5: Dark Cupboard (Failure Test)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="viewfinder-container">
+          <video id="webcamVideo" autoplay playsinline muted style="display:none;"></video>
+          <canvas id="viewfinderCanvas" width="640" height="480"></canvas>
+          
+          <!-- Glasses HUD Overlay -->
+          <div class="hud-overlay">
+            <div class="hud-reticle"></div>
+            <div class="hud-metrics">
+              <span id="hudBlur">Laplacian: 384.2 (Sharp)</span>
+              <span id="hudLum">Luminance: 124.5 (Optimal)</span>
+            </div>
+            <div id="hudPrompt" class="hud-prompt hidden">
+              <span id="promptIcon">⚠️</span>
+              <span id="promptText">Blurry - hold still</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Quality Gate Meters -->
+        <div class="quality-meters">
+          <div class="meter-box">
+            <div class="meter-label">
+              <span>Sharpness (Laplacian Var)</span>
+              <span id="blurVal" class="val green">384.2</span>
+            </div>
+            <div class="progress-bar">
+              <div id="blurBar" class="progress-fill green" style="width: 80%;"></div>
+            </div>
+            <span class="threshold-note">Threshold: &ge; 120.0</span>
+          </div>
+
+          <div class="meter-box">
+            <div class="meter-label">
+              <span>Exposure (Mean Luminance)</span>
+              <span id="lumVal" class="val green">124.5</span>
+            </div>
+            <div class="progress-bar">
+              <div id="lumBar" class="progress-fill green" style="width: 55%;"></div>
+            </div>
+            <span class="threshold-note">Valid Range: 38.0 &ndash; 225.0</span>
+          </div>
+        </div>
+
+        <!-- Voice Command Recognition Center -->
+        <div class="voice-center">
+          <div class="mic-status-row">
+            <button id="btnMicToggle" class="mic-btn listening" title="Click to toggle mic listening">
+              <span class="mic-icon">🎙️</span>
+            </button>
+            <div class="transcript-display">
+              <div class="transcript-label">Technician Voice Stream:</div>
+              <div id="liveTranscript" class="transcript-text">"Listening for commands..."</div>
+            </div>
+          </div>
+
+          <div class="voice-shortcuts">
+            <span class="shortcut-title">Test Quick Commands:</span>
+            <button class="voice-chip" data-cmd="capture nameplate">"capture nameplate"</button>
+            <button class="voice-chip" data-cmd="capture damage, kitchen, north wall">"capture damage, kitchen, north wall"</button>
+            <button class="voice-chip" data-cmd="note: subfloor soft by the cabinet">"note: subfloor soft by cabinet"</button>
+          </div>
+
+          <div class="manual-input-row">
+            <input type="text" id="manualCommandInput" placeholder="Or type voice command manually here...">
+            <button id="btnSendManualCmd" class="btn btn-secondary">Send Command</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Real-Time Captures & Draft Estimate -->
+      <section class="card captures-card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tabCaptures">Job Evidence (<span id="capCount">0</span>)</button>
+          <button class="tab-btn" data-tab="tabLineItems">Draft Estimate (<span id="lineItemCount">0</span> items)</button>
+          <button class="tab-btn" data-tab="tabJson">Job Record JSON</button>
+        </div>
+
+        <!-- Tab 1: Captures -->
+        <div id="tabCaptures" class="tab-content active">
+          <div class="offline-banner hidden" id="offlineNotice">
+            <span>⚠️ ATTIC DEAD ZONE ACTIVE: Captures are queued durably on device flash storage. Zero data loss.</span>
+          </div>
+          <div id="capturesList" class="captures-list">
+            <div class="empty-state">
+              <div class="icon">📋</div>
+              <h3>No Captures Yet</h3>
+              <p>Say <strong>"capture nameplate"</strong>, <strong>"capture damage [room] [surface]"</strong>, or <strong>"note: [text]"</strong> to begin.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Draft Line Items -->
+        <div id="tabLineItems" class="tab-content">
+          <div class="estimate-summary-bar">
+            <span>Estimated Scope Total:</span>
+            <span class="total-price" id="totalEstimatePrice">$0.00</span>
+          </div>
+          <div class="table-container">
+            <table class="line-items-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Unit</th>
+                  <th>Rate</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="lineItemsTableBody">
+                <tr><td colspan="6" class="text-center">No line items generated yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: JSON Viewer -->
+        <div id="tabJson" class="tab-content">
+          <div class="json-actions">
+            <button id="btnCopyJson" class="btn btn-secondary btn-sm">📋 Copy JSON</button>
+            <button id="btnRefreshJson" class="btn btn-secondary btn-sm">🔄 Refresh</button>
+          </div>
+          <pre id="jsonPreview"><code>Loading job record schema...</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Disconnect / Recovery Modal Notification -->
+    <div id="recoveryModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-icon warning">⚡</div>
+        <h3>Glasses Connection Lost</h3>
+        <p id="recoveryMessage">Bluetooth RF dropped in crawlspace. MockDeviceKit initiating automatic exponential backoff recovery...</p>
+        <div class="spinner"></div>
+        <p class="modal-sub">Attic offline queueing active. Frames safely cached.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

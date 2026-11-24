@@ -1,0 +1,24 @@
+{
+  "name": "fieldcapture-dat",
+  "version": "1.0.0",
+  "description": "FieldCapture: Hands-Free Field Capture on AI Glasses with Meta Wearables DAT 1.0",
+  "main": "runner/server.js",
+  "scripts": {
+    "start": "node runner/server.js",
+    "test": "node eval/run_eval.js",
+    "eval": "node eval/run_eval.js",
+    "stretch:size": "node stretch/size_without_depth/estimator.js"
+  },
+  "keywords": [
+    "meta-wearables",
+    "dat-1.0",
+    "mock-device-kit",
+    "ai-glasses",
+    "field-capture",
+    "water-damage",
+    "computer-vision",
+    "voice-estimation"
+  ],
+  "author": "FieldCapture Team",
+  "license": "MIT"
+}
