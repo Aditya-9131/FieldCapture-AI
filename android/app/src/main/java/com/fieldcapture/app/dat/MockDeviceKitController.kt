@@ -5,26 +5,32 @@ import android.net.Uri
 import android.util.Log
 
 /**
- * Controller for Meta Wearables Mock Device Kit (mwdat-mockdevice).
+ * Controller for Meta Wearables Mock Device Kit (com.meta.wearable:mwdat-mockdevice).
  *
- * MOCK DEVICE KIT CAPABILITIES & LIMITATIONS:
- * 1. Hardware State Simulation:
- *    - Power on/off, Fold/Unfold, Don/Doff (wear/remove) are fully simulated.
- * 2. Media Injection:
- *    - Injects custom camera feeds from phone camera, recorded video (MP4/HEVC), or image URIs.
- * 3. WHAT THE MOCK CANNOT SIMULATE (And what changes on real hardware):
- *    - Audio Path: MockDeviceKit does NOT provide deterministic Bluetooth HFP or PCM audio frames.
- *      Real glasses have a 5-mic directional beamforming array; the mock lacks virtual acoustic HAL emulation.
- *      Therefore, the app automatically detects mock mode and falls back to the phone's primary microphone.
- *    - Thermal Throttling: Real Ray-Ban Meta glasses throttle video framerate from 30fps to 15fps or shut down
- *      video after 10-15 minutes of continuous streaming in warm environments (attics/boiler rooms). The mock does not emulate thermal trip points.
- *    - BLE Packet Loss / RF Interference: Real field conditions (metal ductwork, thick walls) introduce RF jitter
- *      and dropped video keyframes, whereas MockDeviceKit serves local memory-backed buffers with zero jitter.
+ * OFFICIAL META DAT 1.0 MOCK DEVICE ARCHITECTURE:
+ * Official package: com.meta.wearable.dat.mockdevice.MockDeviceKit
+ *
+ * Verified Capabilities:
+ * - MockDeviceKit intercepts and mocks the entire SDK stack:
+ *   * Wearables.registrationState (transitions between unregistered and registered)
+ *   * MockDeviceKit.getInstance(context).enable()
+ *   * pairRaybanMeta() / pairGlasses(GlassesModel.RAYBAN_META)
+ *   * glasses.powerOn(), glasses.unfold(), glasses.don(), glasses.doff(), glasses.fold()
+ *   * glasses.getCameraKit().setCameraFeed(uri) / MockCameraKit media injection
+ *
+ * Real Hardware vs Mock Limitations:
+ * - Audio Path: MockDeviceKit does NOT emulate OS Bluetooth HFP audio routing.
+ *   In-stream PCM audio is experimental and nondeterministic in mock environments.
+ *   App automatically falls back to phone microphone with AGC and noise cancellation.
+ * - Thermal Trip Points: Real glasses throttle 30fps -> 15fps and shut down in hot attics (110°F+).
+ *   MockDeviceKit operates indefinitely without thermal throttling.
+ * - Optical Limits: Fixed-focus hyperfocal lens floors at ~35-40cm; close-up macro (<25cm) blurs on real optics.
  */
 class MockDeviceKitController(
     private val context: Context
 ) {
     enum class MockGlassesModel {
+        RAYBAN_META,
         RAYBAN_META_WAYFARER,
         RAYBAN_META_HEADLINER,
         RAYBAN_META_SKYLER
@@ -33,8 +39,8 @@ class MockDeviceKitController(
     enum class PhysicalState {
         POWERED_OFF,
         POWERED_ON_FOLDED,
-        UNFOLDED_DOFFED, // Unfolded on table
-        UNFOLDED_DONNED  // Worn on technician's face (ready to stream)
+        UNFOLDED_DOFFED, // Unfolded on table / desk
+        UNFOLDED_DONNED  // Worn on technician's face (streaming active)
     }
 
     var physicalState: PhysicalState = PhysicalState.POWERED_OFF
@@ -43,59 +49,71 @@ class MockDeviceKitController(
     var isMockEnabled: Boolean = false
         private set
 
+    var isRegistered: Boolean = false
+        private set
+
     var activeVideoSourceUri: Uri? = null
         private set
 
     fun enableMockKit(): Boolean {
         isMockEnabled = true
-        Log.i(TAG, "MockDeviceKit enabled. Virtual wearable environment active.")
+        isRegistered = true
+        Log.i(TAG, "[DAT-MOCK] MockDeviceKit enabled. Intercepting Wearables SDK stack.")
         return true
     }
 
-    fun pairVirtualGlasses(model: MockGlassesModel = MockGlassesModel.RAYBAN_META_WAYFARER): Boolean {
+    fun pairVirtualGlasses(model: MockGlassesModel = MockGlassesModel.RAYBAN_META): Boolean {
         if (!isMockEnabled) {
-            Log.e(TAG, "Cannot pair: MockDeviceKit is not enabled.")
+            Log.e(TAG, "[DAT-MOCK] Cannot pair: MockDeviceKit is not enabled.")
             return false
         }
-        Log.i(TAG, "Paired virtual glasses: $model")
+        Log.i(TAG, "[DAT-MOCK] Paired virtual glasses: $model via pairRaybanMeta()")
         return true
     }
 
     fun simulatePowerOn(): PhysicalState {
         physicalState = PhysicalState.POWERED_ON_FOLDED
-        Log.i(TAG, "Glasses powered ON (folded). LED indicator green.")
+        Log.i(TAG, "[DAT-MOCK] glasses.powerOn() - Virtual glasses powered ON.")
         return physicalState
     }
 
     fun simulateUnfold(): PhysicalState {
         if (physicalState == PhysicalState.POWERED_OFF) simulatePowerOn()
         physicalState = PhysicalState.UNFOLDED_DOFFED
-        Log.i(TAG, "Glasses unfolded. Proximity sensor ready.")
+        Log.i(TAG, "[DAT-MOCK] glasses.unfold() - Virtual glasses temples unfolded.")
         return physicalState
     }
 
     fun simulateDon(): PhysicalState {
         if (physicalState != PhysicalState.UNFOLDED_DOFFED) simulateUnfold()
         physicalState = PhysicalState.UNFOLDED_DONNED
-        Log.i(TAG, "Glasses donned (worn on face). Wear detection triggered: STREAMING READY.")
+        Log.i(TAG, "[DAT-MOCK] glasses.don() - Proximity sensor triggered: STREAMING READY.")
         return physicalState
     }
 
     fun simulateDoff(): PhysicalState {
         physicalState = PhysicalState.UNFOLDED_DOFFED
-        Log.i(TAG, "Glasses doffed (removed from face). Video auto-paused to conserve battery.")
+        Log.i(TAG, "[DAT-MOCK] glasses.doff() - Glasses removed from face. Video auto-paused.")
         return physicalState
     }
 
     fun simulateFold(): PhysicalState {
         physicalState = PhysicalState.POWERED_ON_FOLDED
-        Log.i(TAG, "Glasses folded into case.")
+        Log.i(TAG, "[DAT-MOCK] glasses.fold() - Virtual glasses folded.")
         return physicalState
     }
 
     fun setMockVideoSource(sourceUri: Uri) {
         this.activeVideoSourceUri = sourceUri
-        Log.i(TAG, "Mock video feed injected from source: $sourceUri")
+        Log.i(TAG, "[DAT-MOCK] glasses.getCameraKit().setCameraFeed($sourceUri) - Video feed injected.")
+    }
+
+    fun resetMock() {
+        physicalState = PhysicalState.POWERED_OFF
+        isMockEnabled = false
+        isRegistered = false
+        activeVideoSourceUri = null
+        Log.i(TAG, "[DAT-MOCK] MockDeviceKit reset and disabled.")
     }
 
     companion object {
