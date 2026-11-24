@@ -28,7 +28,7 @@ Open your browser to: **`http://localhost:3000`**
 
 - **Camera Feed:** Select from real device camera (phone/webcam) or realistic field test frames (Water Heater Nameplate, Stained Drywall, Soft Subfloor, Blur Failure test, Dark Cupboard test).
 - **Voice Control:** Speak commands naturally via Web Speech API or test via quick-action chips.
-- **Run the 44-Frame Evaluation Test Suite:**
+- **Run the Complete Automated Test Suite (21 Unit & Integration Tests + 44-Frame Field Evaluation):**
   ```bash
   npm test
   ```
@@ -36,6 +36,27 @@ Open your browser to: **`http://localhost:3000`**
   ```bash
   npm run stretch:size
   ```
+
+---
+
+## 🖧 FastAPI Cloud Backend & MongoDB Service
+
+FieldCapture includes a production-grade asynchronous **FastAPI backend** (`backend/`) supporting both cloud MongoDB persistence and offline local operation:
+
+```bash
+# Run with Docker Compose (FastAPI + MongoDB)
+docker compose up -d
+
+# Or run locally with Python / Uvicorn:
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+- **Interactive Swagger Documentation:** `http://localhost:8000/docs`
+- **Health Check Endpoint:** `http://localhost:8000/api/v1/health`
+- **Offline Persistence Guarantee:** If MongoDB is unreachable (e.g. offline field laptop or dead-zone server), the backend automatically engages an in-memory local dictionary store (`DatabaseManager`) so field writes and reads continue without crashing.
+- **Idempotency Protection:** The batch sync endpoint (`POST /api/v1/captures/batch`) verifies `idempotency_key` headers to prevent duplicate line item creation during network reconnect retries.
 
 ---
 
