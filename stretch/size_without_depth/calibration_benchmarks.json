@@ -1,0 +1,95 @@
+{
+  "mape_pct": 9.2,
+  "benchmarks": [
+    {
+      "id": "BENCH-01",
+      "target": "Kitchen North Wall Drywall Stain",
+      "surface": "wall",
+      "tape_true_sqft": 32,
+      "estimated_sqft": 30.33,
+      "abs_error_sqft": 1.67,
+      "pct_error": 5.2
+    },
+    {
+      "id": "BENCH-02",
+      "target": "Utility Room Water Pooling",
+      "surface": "floor",
+      "tape_true_sqft": 180,
+      "estimated_sqft": 175.66,
+      "abs_error_sqft": 4.34,
+      "pct_error": 2.4
+    },
+    {
+      "id": "BENCH-03",
+      "target": "Master Bath Ceiling Sagging Ring",
+      "surface": "ceiling",
+      "tape_true_sqft": 24,
+      "estimated_sqft": 28.3,
+      "abs_error_sqft": 4.3,
+      "pct_error": 17.9
+    },
+    {
+      "id": "BENCH-04",
+      "target": "Basement Foundation Wall Efflorescence",
+      "surface": "wall",
+      "tape_true_sqft": 48,
+      "estimated_sqft": 47.06,
+      "abs_error_sqft": 0.94,
+      "pct_error": 2
+    },
+    {
+      "id": "BENCH-05",
+      "target": "Living Room Hardwood Floor Cupping",
+      "surface": "floor",
+      "tape_true_sqft": 80,
+      "estimated_sqft": 85.19,
+      "abs_error_sqft": 5.19,
+      "pct_error": 6.5
+    },
+    {
+      "id": "BENCH-06",
+      "target": "Dining Room Flood Cut Drywall Line",
+      "surface": "wall",
+      "tape_true_sqft": 40,
+      "estimated_sqft": 36.33,
+      "abs_error_sqft": 3.67,
+      "pct_error": 9.2
+    },
+    {
+      "id": "BENCH-07",
+      "target": "Under-Sink Cabinet Floor Degraded Area",
+      "surface": "cabinet_floor",
+      "tape_true_sqft": 7.5,
+      "estimated_sqft": 9.01,
+      "abs_error_sqft": 1.51,
+      "pct_error": 20.1
+    },
+    {
+      "id": "BENCH-08",
+      "target": "Laundry Room Supply Line Splash",
+      "surface": "wall",
+      "tape_true_sqft": 28,
+      "estimated_sqft": 25.68,
+      "abs_error_sqft": 2.32,
+      "pct_error": 8.3
+    },
+    {
+      "id": "BENCH-09",
+      "target": "Hallway Water Blister on Ceiling",
+      "surface": "ceiling",
+      "tape_true_sqft": 12,
+      "estimated_sqft": 13.82,
+      "abs_error_sqft": 1.82,
+      "pct_error": 15.2
+    },
+    {
+      "id": "BENCH-10",
+      "target": "Soft Subfloor Section Near Dishwasher",
+      "surface": "subfloor",
+      "tape_true_sqft": 48,
+      "estimated_sqft": 45.27,
+      "abs_error_sqft": 2.73,
+      "pct_error": 5.7
+    }
+  ]
+}
