@@ -1,0 +1,81 @@
+{
+  "evaluated_at": "2026-11-24T09:17:09.579Z",
+  "dataset_version": "1.0.0",
+  "total_frames": 44,
+  "quality_gate_summary": {
+    "passed": 31,
+    "rejected": 13,
+    "reasons": {
+      "blur": 4,
+      "underexposed": 8,
+      "glare": 1,
+      "bad_framing": 0
+    }
+  },
+  "field_accuracy_summary": {
+    "make": {
+      "total": 20,
+      "correct": 17,
+      "accuracy_pct": 85,
+      "mean_confidence_correct": 0.89,
+      "mean_confidence_incorrect": 0.43,
+      "confidence_drop_on_error": 0.46
+    },
+    "model": {
+      "total": 20,
+      "correct": 11,
+      "accuracy_pct": 55,
+      "mean_confidence_correct": 0.92,
+      "mean_confidence_incorrect": 0.64,
+      "confidence_drop_on_error": 0.28
+    },
+    "serial_number": {
+      "total": 20,
+      "correct": 14,
+      "accuracy_pct": 70,
+      "mean_confidence_correct": 0.94,
+      "mean_confidence_incorrect": 0.52,
+      "confidence_drop_on_error": 0.42
+    },
+    "manufacture_date": {
+      "total": 14,
+      "correct": 13,
+      "accuracy_pct": 92.9,
+      "mean_confidence_correct": 0.9,
+      "mean_confidence_incorrect": 0.45,
+      "confidence_drop_on_error": 0.45
+    },
+    "room": {
+      "total": 24,
+      "correct": 20,
+      "accuracy_pct": 83.3,
+      "mean_confidence_correct": 0.95,
+      "mean_confidence_incorrect": 0.6,
+      "confidence_drop_on_error": 0.35
+    },
+    "surface": {
+      "total": 24,
+      "correct": 24,
+      "accuracy_pct": 100,
+      "mean_confidence_correct": 0.94,
+      "mean_confidence_incorrect": 0,
+      "confidence_drop_on_error": 0.94
+    },
+    "damage_type": {
+      "total": 24,
+      "correct": 24,
+      "accuracy_pct": 100,
+      "mean_confidence_correct": 0.91,
+      "mean_confidence_incorrect": 0,
+      "confidence_drop_on_error": 0.91
+    },
+    "rough_size": {
+      "total": 24,
+      "correct": 24,
+      "accuracy_pct": 100,
+      "mean_confidence_correct": 0.84,
+      "mean_confidence_incorrect": 0,
+      "confidence_drop_on_error": 0.84
+    }
+  }
+}

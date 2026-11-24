@@ -1,0 +1,821 @@
+{
+  "test_set_metadata": {
+    "version": "1.0.0",
+    "total_frames": 44,
+    "categories": {
+      "nameplates": 12,
+      "low_light": 12,
+      "damage_surfaces": 12,
+      "motion_blur_and_edge_cases": 8
+    },
+    "captured_by": "Field Technician Walk-Through Suite (Simulated POV Glasses & Phone Camera)",
+    "threshold_standards": {
+      "blur_laplacian_threshold": 120.0,
+      "luminance_valid_min": 38.0,
+      "luminance_valid_max": 225.0
+    }
+  },
+  "frames": [
+    {
+      "frame_id": "FRAME-001",
+      "category": "nameplate",
+      "description": "Rheem 50-gal electric water heater nameplate in utility closet",
+      "image_file": "frames/frame_001_rheem_nameplate.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 420.5,
+      "measured_mean_luminance": 132.4,
+      "framing_coverage": 0.82,
+      "ground_truth": {
+        "make": "Rheem",
+        "model": "PROG50-38N RH67",
+        "serial_number": "RH1119A45892",
+        "manufacture_date": "11/2019",
+        "equipment_type": "water_heater"
+      },
+      "raw_ocr_simulation": "RHEEM WATER HEATER MODEL: PROG50-38N RH67 SERIAL: RH1119A45892 MFG DATE: 11/2019 VOLTS: 240V"
+    },
+    {
+      "frame_id": "FRAME-002",
+      "category": "nameplate",
+      "description": "Bradford White gas residential water heater, clear view",
+      "image_file": "frames/frame_002_bradford_white.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 395.2,
+      "measured_mean_luminance": 141.0,
+      "framing_coverage": 0.78,
+      "ground_truth": {
+        "make": "Bradford White",
+        "model": "RG250T6N",
+        "serial_number": "PK18392014",
+        "manufacture_date": "10/2018",
+        "equipment_type": "water_heater"
+      },
+      "raw_ocr_simulation": "BRADFORD WHITE CORP MODEL NO: RG250T6N SERIAL NO: PK18392014 DATE: 10/2018 40000 BTU"
+    },
+    {
+      "frame_id": "FRAME-003",
+      "category": "nameplate",
+      "description": "A.O. Smith ProLine commercial-grade water heater",
+      "image_file": "frames/frame_003_ao_smith.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 448.1,
+      "measured_mean_luminance": 128.7,
+      "framing_coverage": 0.85,
+      "ground_truth": {
+        "make": "A.O. Smith",
+        "model": "ECT-52-200",
+        "serial_number": "19421087452",
+        "manufacture_date": "10/2019",
+        "equipment_type": "water_heater"
+      },
+      "raw_ocr_simulation": "A.O. SMITH WATER PRODUCTS MODEL: ECT-52-200 SERIAL: 19421087452 MFG: 10/2019 VOLTS: 208V"
+    },
+    {
+      "frame_id": "FRAME-004",
+      "category": "nameplate",
+      "description": "Whirlpool built-in dishwasher door edge label",
+      "image_file": "frames/frame_004_whirlpool_dishwasher.jpg",
+      "lighting_condition": "slight_shadow",
+      "measured_blur_variance": 290.4,
+      "measured_mean_luminance": 95.3,
+      "framing_coverage": 0.70,
+      "ground_truth": {
+        "make": "Whirlpool",
+        "model": "WDT750SAKZ",
+        "serial_number": "F94821034",
+        "manufacture_date": "04/2021",
+        "equipment_type": "dishwasher"
+      },
+      "raw_ocr_simulation": "WHIRLPOOL CORP MOD: WDT750SAKZ SER: F94821034 MFG DATE: 04/2021 120V 60HZ"
+    },
+    {
+      "frame_id": "FRAME-005",
+      "category": "nameplate",
+      "description": "Carrier high-efficiency gas furnace data plate",
+      "image_file": "frames/frame_005_carrier_furnace.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 370.8,
+      "measured_mean_luminance": 118.2,
+      "framing_coverage": 0.74,
+      "ground_truth": {
+        "make": "Carrier",
+        "model": "59TP6B080V1716",
+        "serial_number": "2217A19842",
+        "manufacture_date": "05/2017",
+        "equipment_type": "furnace"
+      },
+      "raw_ocr_simulation": "CARRIER HEATING & COOLING MODEL: 59TP6B080V1716 SERIAL: 2217A19842 DATE OF MFG: 05/2017"
+    },
+    {
+      "frame_id": "FRAME-006",
+      "category": "nameplate",
+      "description": "Bosch 300 series front-load washing machine tag",
+      "image_file": "frames/frame_006_bosch_washer.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 310.2,
+      "measured_mean_luminance": 105.4,
+      "framing_coverage": 0.68,
+      "ground_truth": {
+        "make": "Bosch",
+        "model": "WAT28400UC",
+        "serial_number": "9001428571",
+        "manufacture_date": "08/2020",
+        "equipment_type": "washing_machine"
+      },
+      "raw_ocr_simulation": "BOSCH MODEL: WAT28400UC / 01 S/N: 9001428571 FD 0008 (08/2020) 120V"
+    },
+    {
+      "frame_id": "FRAME-007",
+      "category": "nameplate",
+      "description": "GE French door refrigerator rating plate inside fresh food compartment",
+      "image_file": "frames/frame_007_ge_fridge.jpg",
+      "lighting_condition": "internal_led",
+      "measured_blur_variance": 365.0,
+      "measured_mean_luminance": 165.2,
+      "framing_coverage": 0.75,
+      "ground_truth": {
+        "make": "GE Appliances",
+        "model": "GFE28GYNFS",
+        "serial_number": "VZ419820B",
+        "manufacture_date": "11/2020",
+        "equipment_type": "refrigerator"
+      },
+      "raw_ocr_simulation": "GE APPLIANCES MODEL GFE28GYNFS SERIAL NO VZ419820B MANUFACTURED: 11/2020"
+    },
+    {
+      "frame_id": "FRAME-008",
+      "category": "nameplate",
+      "description": "Lennox Merit series split system air conditioner coil plate",
+      "image_file": "frames/frame_008_lennox_coil.jpg",
+      "lighting_condition": "utility_ambient",
+      "measured_blur_variance": 330.1,
+      "measured_mean_luminance": 108.6,
+      "framing_coverage": 0.72,
+      "ground_truth": {
+        "make": "Lennox",
+        "model": "ML14XC1-036",
+        "serial_number": "1916K04921",
+        "manufacture_date": "10/2016",
+        "equipment_type": "air_conditioner"
+      },
+      "raw_ocr_simulation": "LENNOX INDUSTRIES MODEL: ML14XC1-036-230 SERIAL: 1916K04921 MFG DATE: 10/2016"
+    },
+    {
+      "frame_id": "FRAME-009",
+      "category": "nameplate",
+      "description": "Kenmore Elite chest freezer exterior data sticker",
+      "image_file": "frames/frame_009_kenmore_freezer.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 385.4,
+      "measured_mean_luminance": 125.0,
+      "framing_coverage": 0.80,
+      "ground_truth": {
+        "make": "Kenmore",
+        "model": "111.12151110",
+        "serial_number": "WB14092401",
+        "manufacture_date": "09/2014",
+        "equipment_type": "freezer"
+      },
+      "raw_ocr_simulation": "KENMORE ELITE MODEL: 111.12151110 SERIAL: WB14092401 DATE: 09/2014"
+    },
+    {
+      "frame_id": "FRAME-010",
+      "category": "nameplate",
+      "description": "Maytag commercial grade top load washer tag",
+      "image_file": "frames/frame_010_maytag_washer.jpg",
+      "lighting_condition": "laundry_ambient",
+      "measured_blur_variance": 340.9,
+      "measured_mean_luminance": 114.8,
+      "framing_coverage": 0.71,
+      "ground_truth": {
+        "make": "Maytag",
+        "model": "MVWP575GW0",
+        "serial_number": "C92230182",
+        "manufacture_date": "06/2019",
+        "equipment_type": "washing_machine"
+      },
+      "raw_ocr_simulation": "MAYTAG COMMERCIAL TECH MODEL NO: MVWP575GW0 SERIAL: C92230182 DATE: 06/2019"
+    },
+    {
+      "frame_id": "FRAME-011",
+      "category": "nameplate",
+      "description": "Goodman packaged terminal heat pump specification plate",
+      "image_file": "frames/frame_011_goodman_pthp.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 402.0,
+      "measured_mean_luminance": 130.5,
+      "framing_coverage": 0.77,
+      "ground_truth": {
+        "make": "Goodman",
+        "model": "GSX140301",
+        "serial_number": "1804291840",
+        "manufacture_date": "04/2018",
+        "equipment_type": "heat_pump"
+      },
+      "raw_ocr_simulation": "GOODMAN MFG COMPANY MODEL: GSX140301 SERIAL: 1804291840 DATE: 04/2018"
+    },
+    {
+      "frame_id": "FRAME-012",
+      "category": "nameplate",
+      "description": "Trane XR13 outdoor condenser stamped tag",
+      "image_file": "frames/frame_012_trane_xr13.jpg",
+      "lighting_condition": "shaded_outdoor",
+      "measured_blur_variance": 360.7,
+      "measured_mean_luminance": 119.3,
+      "framing_coverage": 0.73,
+      "ground_truth": {
+        "make": "Trane",
+        "model": "4TTR3036E1000A",
+        "serial_number": "15383M684F",
+        "manufacture_date": "09/2015",
+        "equipment_type": "condenser"
+      },
+      "raw_ocr_simulation": "TRANE MODEL NO: 4TTR3036E1000A SERIAL NO: 15383M684F DATE: 09/2015"
+    },
+
+    {
+      "frame_id": "FRAME-013",
+      "category": "low_light",
+      "description": "Dark under-sink kitchen cabinet cavity with no flash (Underexposed test)",
+      "image_file": "frames/frame_013_dark_sink_cabinet.jpg",
+      "lighting_condition": "dark_unlit",
+      "measured_blur_variance": 138.4,
+      "measured_mean_luminance": 21.3,
+      "framing_coverage": 0.65,
+      "ground_truth": {
+        "room": "kitchen",
+        "surface": "cabinet subfloor",
+        "damage_type": "water_pooling",
+        "true_sqft": 8.0,
+        "quality_expected": "REJECT_UNDEREXPOSED"
+      },
+      "raw_ocr_simulation": "...very dim silhouettes, high noise floor..."
+    },
+    {
+      "frame_id": "FRAME-014",
+      "category": "low_light",
+      "description": "Basement crawlspace dirt perimeter near foundation leak",
+      "image_file": "frames/frame_014_dark_crawlspace.jpg",
+      "lighting_condition": "dark_unlit",
+      "measured_blur_variance": 145.2,
+      "measured_mean_luminance": 18.7,
+      "framing_coverage": 0.70,
+      "ground_truth": {
+        "room": "crawlspace",
+        "surface": "foundation wall",
+        "damage_type": "water_seepage",
+        "true_sqft": 24.0,
+        "quality_expected": "REJECT_UNDEREXPOSED"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-015",
+      "category": "low_light",
+      "description": "Unlit attic rafter bay directly under roof valley leak",
+      "image_file": "frames/frame_015_unlit_attic_bay.jpg",
+      "lighting_condition": "dark_unlit",
+      "measured_blur_variance": 122.9,
+      "measured_mean_luminance": 26.4,
+      "framing_coverage": 0.60,
+      "ground_truth": {
+        "room": "attic",
+        "surface": "ceiling drywall reverse",
+        "damage_type": "water_stain",
+        "true_sqft": 30.0,
+        "quality_expected": "REJECT_UNDEREXPOSED"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-016",
+      "category": "low_light",
+      "description": "Enclosed water heater closet with door partially closed",
+      "image_file": "frames/frame_016_dim_closet.jpg",
+      "lighting_condition": "dim_shadow",
+      "measured_blur_variance": 210.0,
+      "measured_mean_luminance": 34.2,
+      "framing_coverage": 0.78,
+      "ground_truth": {
+        "room": "utility room",
+        "surface": "water heater tank",
+        "damage_type": "tank_rupture",
+        "true_sqft": 16.0,
+        "quality_expected": "REJECT_UNDEREXPOSED"
+      },
+      "raw_ocr_simulation": "RHEEM ... SERIAL: RH... [faint]"
+    },
+    {
+      "frame_id": "FRAME-017",
+      "category": "low_light",
+      "description": "Under-stair sump pit chamber with stagnant water",
+      "image_file": "frames/frame_017_under_stair_sump.jpg",
+      "lighting_condition": "dark_unlit",
+      "measured_blur_variance": 155.1,
+      "measured_mean_luminance": 19.8,
+      "framing_coverage": 0.62,
+      "ground_truth": {
+        "room": "basement",
+        "surface": "sump basin",
+        "damage_type": "overflow_pooling",
+        "true_sqft": 12.0,
+        "quality_expected": "REJECT_UNDEREXPOSED"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-018",
+      "category": "low_light",
+      "description": "Furnace return plenum cavity in unlit basement mechanical closet",
+      "image_file": "frames/frame_018_furnace_plenum.jpg",
+      "lighting_condition": "dark_unlit",
+      "measured_blur_variance": 168.0,
+      "measured_mean_luminance": 28.5,
+      "framing_coverage": 0.69,
+      "ground_truth": {
+        "room": "mechanical closet",
+        "surface": "sheet metal plenum",
+        "damage_type": "condensation_leak",
+        "true_sqft": 14.0,
+        "quality_expected": "REJECT_UNDEREXPOSED"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-019",
+      "category": "low_light",
+      "description": "Utility wall behind stacked washer/dryer unit (dim corner)",
+      "image_file": "frames/frame_019_behind_washer.jpg",
+      "lighting_condition": "dim_ambient",
+      "measured_blur_variance": 230.4,
+      "measured_mean_luminance": 42.1,
+      "framing_coverage": 0.75,
+      "ground_truth": {
+        "room": "laundry room",
+        "surface": "rear drywall",
+        "damage_type": "water_stain",
+        "true_sqft": 20.0,
+        "quality_expected": "PASS_LOW_END"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-020",
+      "category": "low_light",
+      "description": "Deep shadow under bathroom vanity sink bowl",
+      "image_file": "frames/frame_020_vanity_shadow.jpg",
+      "lighting_condition": "dark_unlit",
+      "measured_blur_variance": 132.8,
+      "measured_mean_luminance": 16.4,
+      "framing_coverage": 0.58,
+      "ground_truth": {
+        "room": "bathroom",
+        "surface": "vanity base",
+        "damage_type": "delamination",
+        "true_sqft": 6.0,
+        "quality_expected": "REJECT_UNDEREXPOSED"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-021",
+      "category": "low_light",
+      "description": "Basement ceiling joist cavity near sewer main pipe",
+      "image_file": "frames/frame_021_ceiling_joist_shadow.jpg",
+      "lighting_condition": "dim_ambient",
+      "measured_blur_variance": 204.6,
+      "measured_mean_luminance": 45.8,
+      "framing_coverage": 0.68,
+      "ground_truth": {
+        "room": "basement",
+        "surface": "joist framing",
+        "damage_type": "blackwater_drip",
+        "true_sqft": 15.0,
+        "quality_expected": "PASS_LOW_END"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-022",
+      "category": "low_light",
+      "description": "Unpowered bathroom with window blinds shut after storm damage",
+      "image_file": "frames/frame_022_unpowered_bath.jpg",
+      "lighting_condition": "dim_ambient",
+      "measured_blur_variance": 195.2,
+      "measured_mean_luminance": 39.5,
+      "framing_coverage": 0.72,
+      "ground_truth": {
+        "room": "bathroom",
+        "surface": "floor tiles",
+        "damage_type": "water_pooling",
+        "true_sqft": 35.0,
+        "quality_expected": "PASS_LOW_END"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-023",
+      "category": "low_light",
+      "description": "Darkened garage interior wall below leaking roof scupper",
+      "image_file": "frames/frame_023_garage_scupper.jpg",
+      "lighting_condition": "dim_ambient",
+      "measured_blur_variance": 222.1,
+      "measured_mean_luminance": 44.0,
+      "framing_coverage": 0.81,
+      "ground_truth": {
+        "room": "garage",
+        "surface": "drywall",
+        "damage_type": "water_streak",
+        "true_sqft": 40.0,
+        "quality_expected": "PASS_LOW_END"
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-024",
+      "category": "low_light",
+      "description": "Enclosed exterior soffit cavity with suspected roof drip",
+      "image_file": "frames/frame_024_dark_soffit.jpg",
+      "lighting_condition": "dark_unlit",
+      "measured_blur_variance": 140.0,
+      "measured_mean_luminance": 22.0,
+      "framing_coverage": 0.55,
+      "ground_truth": {
+        "room": "exterior",
+        "surface": "soffit framing",
+        "damage_type": "wood_rot",
+        "true_sqft": 18.0,
+        "quality_expected": "REJECT_UNDEREXPOSED"
+      },
+      "raw_ocr_simulation": ""
+    },
+
+    {
+      "frame_id": "FRAME-025",
+      "category": "damage_surfaces",
+      "description": "Kitchen north wall drywall water stain with swollen baseboard",
+      "image_file": "frames/frame_025_kitchen_wall_stain.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 310.5,
+      "measured_mean_luminance": 115.3,
+      "framing_coverage": 0.84,
+      "ground_truth": {
+        "room": "kitchen",
+        "surface": "north wall",
+        "damage_type": "water_stain",
+        "true_sqft": 32.0,
+        "width_ft": 8.0,
+        "height_ft": 4.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-026",
+      "category": "damage_surfaces",
+      "description": "Master bathroom ceiling drywall sagging with concentric brown water ring",
+      "image_file": "frames/frame_026_bath_ceiling_sag.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 280.4,
+      "measured_mean_luminance": 128.0,
+      "framing_coverage": 0.80,
+      "ground_truth": {
+        "room": "master bathroom",
+        "surface": "ceiling",
+        "damage_type": "sagging",
+        "true_sqft": 24.0,
+        "width_ft": 6.0,
+        "height_ft": 4.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-027",
+      "category": "damage_surfaces",
+      "description": "Utility room standing water pooling across concrete slab floor",
+      "image_file": "frames/frame_027_utility_standing_water.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 345.1,
+      "measured_mean_luminance": 122.6,
+      "framing_coverage": 0.88,
+      "ground_truth": {
+        "room": "utility room",
+        "surface": "floor",
+        "damage_type": "water_pooling",
+        "true_sqft": 64.0,
+        "width_ft": 8.0,
+        "height_ft": 8.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-028",
+      "category": "damage_surfaces",
+      "description": "Basement cinderblock foundation wall efflorescence and seepage",
+      "image_file": "frames/frame_028_basement_efflorescence.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 298.0,
+      "measured_mean_luminance": 98.4,
+      "framing_coverage": 0.76,
+      "ground_truth": {
+        "room": "basement",
+        "surface": "foundation wall",
+        "damage_type": "efflorescence_seepage",
+        "true_sqft": 48.0,
+        "width_ft": 12.0,
+        "height_ft": 4.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-029",
+      "category": "damage_surfaces",
+      "description": "Living room hardwood floor cupping and crowning from supply leak",
+      "image_file": "frames/frame_029_living_hardwood_cupping.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 360.2,
+      "measured_mean_luminance": 140.2,
+      "framing_coverage": 0.85,
+      "ground_truth": {
+        "room": "living room",
+        "surface": "oak floor",
+        "damage_type": "hardwood_cupping",
+        "true_sqft": 80.0,
+        "width_ft": 10.0,
+        "height_ft": 8.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-030",
+      "category": "damage_surfaces",
+      "description": "Laundry room supply hose burst drywall flood line up to 24 inches",
+      "image_file": "frames/frame_030_laundry_burst_line.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 325.8,
+      "measured_mean_luminance": 118.0,
+      "framing_coverage": 0.82,
+      "ground_truth": {
+        "room": "laundry room",
+        "surface": "south wall",
+        "damage_type": "water_stain",
+        "true_sqft": 28.0,
+        "width_ft": 14.0,
+        "height_ft": 2.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-031",
+      "category": "damage_surfaces",
+      "description": "Dining room perimeter baseboard detachment and swelling",
+      "image_file": "frames/frame_031_dining_baseboard.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 312.4,
+      "measured_mean_luminance": 106.8,
+      "framing_coverage": 0.74,
+      "ground_truth": {
+        "room": "dining room",
+        "surface": "baseboard",
+        "damage_type": "delamination",
+        "true_sqft": 16.0,
+        "width_ft": 16.0,
+        "height_ft": 1.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-032",
+      "category": "damage_surfaces",
+      "description": "Soft 3/4 inch plywood subfloor section near dishwasher drain",
+      "image_file": "frames/frame_032_kitchen_subfloor.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 275.0,
+      "measured_mean_luminance": 102.1,
+      "framing_coverage": 0.79,
+      "ground_truth": {
+        "room": "kitchen",
+        "surface": "subfloor",
+        "damage_type": "soft_subfloor",
+        "true_sqft": 48.0,
+        "width_ft": 12.0,
+        "height_ft": 4.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-033",
+      "category": "damage_surfaces",
+      "description": "Hallway ceiling water blister with dripping emulsion paint pocket",
+      "image_file": "frames/frame_033_hallway_ceiling_blister.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 289.7,
+      "measured_mean_luminance": 134.6,
+      "framing_coverage": 0.71,
+      "ground_truth": {
+        "room": "hallway",
+        "surface": "ceiling",
+        "damage_type": "water_blister",
+        "true_sqft": 12.0,
+        "width_ft": 4.0,
+        "height_ft": 3.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-034",
+      "category": "damage_surfaces",
+      "description": "Bedroom carpet saturated by adjacent bathroom overflow",
+      "image_file": "frames/frame_034_bedroom_carpet_pad.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 350.3,
+      "measured_mean_luminance": 112.5,
+      "framing_coverage": 0.86,
+      "ground_truth": {
+        "room": "bedroom",
+        "surface": "carpet and pad",
+        "damage_type": "saturation",
+        "true_sqft": 72.0,
+        "width_ft": 12.0,
+        "height_ft": 6.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-035",
+      "category": "damage_surfaces",
+      "description": "Kitchen sink cabinet particleboard bottom completely degraded",
+      "image_file": "frames/frame_035_cabinet_particleboard.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 268.0,
+      "measured_mean_luminance": 88.0,
+      "framing_coverage": 0.77,
+      "ground_truth": {
+        "room": "kitchen",
+        "surface": "cabinet box",
+        "damage_type": "particleboard_rot",
+        "true_sqft": 9.0,
+        "width_ft": 3.0,
+        "height_ft": 3.0
+      },
+      "raw_ocr_simulation": ""
+    },
+    {
+      "frame_id": "FRAME-036",
+      "category": "damage_surfaces",
+      "description": "Basement wood framing studs showing active black mold spore colonies",
+      "image_file": "frames/frame_036_studs_mold.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 305.6,
+      "measured_mean_luminance": 94.2,
+      "framing_coverage": 0.73,
+      "ground_truth": {
+        "room": "basement",
+        "surface": "wall framing",
+        "damage_type": "mold_growth",
+        "true_sqft": 40.0,
+        "width_ft": 10.0,
+        "height_ft": 4.0
+      },
+      "raw_ocr_simulation": ""
+    },
+
+    {
+      "frame_id": "FRAME-037",
+      "category": "motion_blur_and_edge_cases",
+      "description": "Rapid technician walking stride blur across water heater (Failure test)",
+      "image_file": "frames/frame_037_heavy_motion_blur.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 48.6,
+      "measured_mean_luminance": 118.0,
+      "framing_coverage": 0.75,
+      "ground_truth": {
+        "make": "Rheem",
+        "model": "PROG50-38N",
+        "serial_number": "RH1119A45892",
+        "quality_expected": "REJECT_BLUR"
+      },
+      "raw_ocr_simulation": "RH... 50... [streaked letters, illegible serial]"
+    },
+    {
+      "frame_id": "FRAME-038",
+      "category": "motion_blur_and_edge_cases",
+      "description": "Direct phone LED specular reflection washing out metal serial barcode",
+      "image_file": "frames/frame_038_specular_glare.jpg",
+      "lighting_condition": "specular_glare",
+      "measured_blur_variance": 280.1,
+      "measured_mean_luminance": 236.4,
+      "framing_coverage": 0.81,
+      "ground_truth": {
+        "make": "Bradford White",
+        "model": "RG250T6N",
+        "serial_number": "PK18392014",
+        "quality_expected": "REJECT_GLARE"
+      },
+      "raw_ocr_simulation": "BRADFORD WHITE ... [center completely white clipped saturation] ... 2018"
+    },
+    {
+      "frame_id": "FRAME-039",
+      "category": "motion_blur_and_edge_cases",
+      "description": "Severe 75-degree oblique perspective causing focal blur and foreshortening",
+      "image_file": "frames/frame_039_steep_oblique_angle.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 114.2,
+      "measured_mean_luminance": 110.5,
+      "framing_coverage": 0.45,
+      "ground_truth": {
+        "make": "A.O. Smith",
+        "model": "ECT-52-200",
+        "serial_number": "19421087452",
+        "quality_expected": "REJECT_BLUR_AND_FRAMING"
+      },
+      "raw_ocr_simulation": "A.O. SM... [distorted keystoning, right side lost in blur]"
+    },
+    {
+      "frame_id": "FRAME-040",
+      "category": "motion_blur_and_edge_cases",
+      "description": "Corroded / scratched water heater tag with salt crusting",
+      "image_file": "frames/frame_040_corroded_tag.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 210.5,
+      "measured_mean_luminance": 92.4,
+      "framing_coverage": 0.78,
+      "ground_truth": {
+        "make": "State Select",
+        "model": "GS6-50-BCT",
+        "serial_number": "1412A008924",
+        "manufacture_date": "03/2014",
+        "quality_expected": "PASS_WITH_REDUCED_CONFIDENCE"
+      },
+      "raw_ocr_simulation": "STATE ... MOD GS6-50-BCT SER 1412A00892? DATE 03/2014"
+    },
+    {
+      "frame_id": "FRAME-041",
+      "category": "motion_blur_and_edge_cases",
+      "description": "Mild technician body sway vibration during nameplate framing",
+      "image_file": "frames/frame_041_mild_sway.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 118.5,
+      "measured_mean_luminance": 126.3,
+      "framing_coverage": 0.79,
+      "ground_truth": {
+        "make": "Whirlpool",
+        "model": "WDT750SAKZ",
+        "serial_number": "F94821034",
+        "quality_expected": "REJECT_BLUR"
+      },
+      "raw_ocr_simulation": "WHIRLPOOL MOD: WDT750S?KZ SER: F948210??"
+    },
+    {
+      "frame_id": "FRAME-042",
+      "category": "motion_blur_and_edge_cases",
+      "description": "Hot water tank steam fogging the glasses camera lens",
+      "image_file": "frames/frame_042_steam_condensation.jpg",
+      "lighting_condition": "fogged_lens",
+      "measured_blur_variance": 54.3,
+      "measured_mean_luminance": 145.0,
+      "framing_coverage": 0.65,
+      "ground_truth": {
+        "make": "Rheem",
+        "model": "PROG50",
+        "serial_number": "RH1119A45892",
+        "quality_expected": "REJECT_BLUR"
+      },
+      "raw_ocr_simulation": "[low contrast diffuse mist, zero OCR characters recovered]"
+    },
+    {
+      "frame_id": "FRAME-043",
+      "category": "motion_blur_and_edge_cases",
+      "description": "Copper gas supply line physically crossing across model number label",
+      "image_file": "frames/frame_043_pipe_obstruction.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 315.0,
+      "measured_mean_luminance": 114.2,
+      "framing_coverage": 0.60,
+      "ground_truth": {
+        "make": "Bradford White",
+        "model": "RG250T6N",
+        "serial_number": "PK18392014",
+        "quality_expected": "PASS_PARTIAL_OCCLUSION"
+      },
+      "raw_ocr_simulation": "BRADFORD WHITE CORP MOD: RG25[PIPE]T6N SERIAL: PK18392014"
+    },
+    {
+      "frame_id": "FRAME-044",
+      "category": "motion_blur_and_edge_cases",
+      "description": "Dirty grease coating on kitchen range hood specification tag",
+      "image_file": "frames/frame_044_grease_film.jpg",
+      "lighting_condition": "nominal_indoor",
+      "measured_blur_variance": 185.0,
+      "measured_mean_luminance": 86.0,
+      "framing_coverage": 0.70,
+      "ground_truth": {
+        "make": "Broan",
+        "model": "BPS144",
+        "serial_number": "BR8921045",
+        "manufacture_date": "07/2019",
+        "quality_expected": "PASS_WITH_REDUCED_CONFIDENCE"
+      },
+      "raw_ocr_simulation": "BROAN HOOD MOD: BPS144 SER: BR8921045 DATE: 07/2019"
+    }
+  ]
+}

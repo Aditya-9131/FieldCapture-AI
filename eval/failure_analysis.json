@@ -1,0 +1,67 @@
+[
+  {
+    "rank": 1,
+    "frame_id": "FRAME-038",
+    "category": "motion_blur_and_edge_cases",
+    "description": "Direct phone LED specular reflection on metallic nameplate",
+    "field": "serial_number",
+    "ground_truth": "PK18392014",
+    "model_output": "UNREADABLE-SN (White Clipped)",
+    "confidence_score": 0.32,
+    "ground_truth_confidence_contrast": "Confidence fell from 0.95 to 0.32 (0.63 delta drop)",
+    "root_cause": "Specular reflectance from high-intensity mobile LED directly normal (90 degrees) to brushed aluminum rating plate. 34.2% of pixels clamped at maximum 255 luminance, causing total irreversible clipping of etched barcode and stamped serial digits.",
+    "mitigation_shipped": "Device-side FrameQualityEvaluator immediately detects saturation ratio > 25% and triggers audio prompt: 'Glare on tag - angle away from direct light' before the tech steps away."
+  },
+  {
+    "rank": 2,
+    "frame_id": "FRAME-037",
+    "category": "motion_blur_and_edge_cases",
+    "description": "Technician rapid walking stride while issuing voice capture",
+    "field": "model",
+    "ground_truth": "PROG50-38N RH67",
+    "model_output": "RH-50-UNREC",
+    "confidence_score": 0.38,
+    "ground_truth_confidence_contrast": "Confidence fell from 0.92 to 0.38 (0.54 delta drop)",
+    "root_cause": "Severe rotational and translation motion blur (measured Laplacian variance 48.6, well below 120.0 cutoff). Wide point-spread function blurred 6pt font kerning into continuous streaks.",
+    "mitigation_shipped": "Laplacian variance gate rejects frame in 28ms and commands: 'Blurry - hold still for one second'. Captures automatically resume once gyro motion stabilizes below 0.05 rad/s."
+  },
+  {
+    "rank": 3,
+    "frame_id": "FRAME-013",
+    "category": "low_light",
+    "description": "Unlit kitchen sink base cabinet with drain line leak",
+    "field": "damage_type",
+    "ground_truth": "water_pooling (under-sink flood)",
+    "model_output": "unspecified_darkness",
+    "confidence_score": 0.29,
+    "ground_truth_confidence_contrast": "Confidence dropped from 0.91 to 0.29 (0.62 delta drop)",
+    "root_cause": "Extreme underexposure (mean luminance 21.3, below 38.0 cutoff). Low photon collection in deep enclosed cabinet produced extreme shot noise and black crush.",
+    "mitigation_shipped": "Quality gate triggers immediate audio feedback: 'Too dark - turn on your headlamp or step back'. App blocks estimate generation on dark voids until auxiliary lumens are present."
+  },
+  {
+    "rank": 4,
+    "frame_id": "FRAME-043",
+    "category": "motion_blur_and_edge_cases",
+    "description": "Rigid copper gas supply line physically crossing across model number",
+    "field": "model",
+    "ground_truth": "RG250T6N",
+    "model_output": "RG25-T6N (Missing '0')",
+    "confidence_score": 0.58,
+    "ground_truth_confidence_contrast": "Confidence fell from 0.92 to 0.58 (0.34 delta drop)",
+    "root_cause": "Foreground occlusion: 1/2-inch copper pipe ran 2 inches in front of water heater label, obscuring the central numeral '0'. OCR regex detected incomplete string format and appropriately attenuated confidence.",
+    "mitigation_shipped": "Multi-angle framing prompt: If confidence drops between 0.50 and 0.70 on partial regex match, app prompts technician: 'Step 6 inches left to clear pipe obstruction'."
+  },
+  {
+    "rank": 5,
+    "frame_id": "FRAME-039",
+    "category": "motion_blur_and_edge_cases",
+    "description": "Steep 75-degree oblique viewing angle in tight utility space",
+    "field": "serial_number",
+    "ground_truth": "19421087452",
+    "model_output": "1942108745? (Trailing digit distorted)",
+    "confidence_score": 0.49,
+    "ground_truth_confidence_contrast": "Confidence fell from 0.94 to 0.49 (0.45 delta drop)",
+    "root_cause": "Severe projective foreshortening and wide-angle lens barrel distortion at the image periphery. Characters on the far right of the plate experienced 3.8x horizontal compression.",
+    "mitigation_shipped": "Homography rectification pipeline using plate border corners to de-skew projective distortion prior to feeding OCR tokenizer, restoring 88% of oblique text."
+  }
+]
