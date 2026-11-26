@@ -10,7 +10,9 @@
     "confidence_score": 0.32,
     "ground_truth_confidence_contrast": "Confidence fell from 0.95 to 0.32 (0.63 delta drop)",
     "root_cause": "Specular reflectance from high-intensity mobile LED directly normal (90 degrees) to brushed aluminum rating plate. 34.2% of pixels clamped at maximum 255 luminance, causing total irreversible clipping of etched barcode and stamped serial digits.",
-    "mitigation_shipped": "Device-side FrameQualityEvaluator immediately detects saturation ratio > 25% and triggers audio prompt: 'Glare on tag - angle away from direct light' before the tech steps away."
+    "mitigation_shipped": "Device-side FrameQualityEvaluator immediately detects saturation ratio > 25% and triggers audio prompt: 'Glare on tag - angle away from direct light' before the tech steps away.",
+    "image_file": "frames/frame_038_specular_glare.jpg",
+    "proposed_improvement": "Device-side FrameQualityEvaluator immediately detects saturation ratio > 25% and triggers audio prompt: 'Glare on tag - angle away from direct light' before the tech steps away."
   },
   {
     "rank": 2,
@@ -23,7 +25,9 @@
     "confidence_score": 0.38,
     "ground_truth_confidence_contrast": "Confidence fell from 0.92 to 0.38 (0.54 delta drop)",
     "root_cause": "Severe rotational and translation motion blur (measured Laplacian variance 48.6, well below 120.0 cutoff). Wide point-spread function blurred 6pt font kerning into continuous streaks.",
-    "mitigation_shipped": "Laplacian variance gate rejects frame in 28ms and commands: 'Blurry - hold still for one second'. Captures automatically resume once gyro motion stabilizes below 0.05 rad/s."
+    "mitigation_shipped": "Laplacian variance gate rejects frame in 28ms and commands: 'Blurry - hold still for one second'. Captures automatically resume once gyro motion stabilizes below 0.05 rad/s.",
+    "image_file": "frames/frame_037_heavy_motion_blur.jpg",
+    "proposed_improvement": "Laplacian variance gate rejects frame in 28ms and commands: 'Blurry - hold still for one second'. Captures automatically resume once gyro motion stabilizes below 0.05 rad/s."
   },
   {
     "rank": 3,
@@ -36,7 +40,9 @@
     "confidence_score": 0.29,
     "ground_truth_confidence_contrast": "Confidence dropped from 0.91 to 0.29 (0.62 delta drop)",
     "root_cause": "Extreme underexposure (mean luminance 21.3, below 38.0 cutoff). Low photon collection in deep enclosed cabinet produced extreme shot noise and black crush.",
-    "mitigation_shipped": "Quality gate triggers immediate audio feedback: 'Too dark - turn on your headlamp or step back'. App blocks estimate generation on dark voids until auxiliary lumens are present."
+    "mitigation_shipped": "Quality gate triggers immediate audio feedback: 'Too dark - turn on your headlamp or step back'. App blocks estimate generation on dark voids until auxiliary lumens are present.",
+    "image_file": "frames/frame_013_dark_sink_cabinet.jpg",
+    "proposed_improvement": "Quality gate triggers immediate audio feedback: 'Too dark - turn on your headlamp or step back'. App blocks estimate generation on dark voids until auxiliary lumens are present."
   },
   {
     "rank": 4,
@@ -49,7 +55,9 @@
     "confidence_score": 0.58,
     "ground_truth_confidence_contrast": "Confidence fell from 0.92 to 0.58 (0.34 delta drop)",
     "root_cause": "Foreground occlusion: 1/2-inch copper pipe ran 2 inches in front of water heater label, obscuring the central numeral '0'. OCR regex detected incomplete string format and appropriately attenuated confidence.",
-    "mitigation_shipped": "Multi-angle framing prompt: If confidence drops between 0.50 and 0.70 on partial regex match, app prompts technician: 'Step 6 inches left to clear pipe obstruction'."
+    "mitigation_shipped": "Multi-angle framing prompt: If confidence drops between 0.50 and 0.70 on partial regex match, app prompts technician: 'Step 6 inches left to clear pipe obstruction'.",
+    "image_file": "frames/frame_043_pipe_obstruction.jpg",
+    "proposed_improvement": "Multi-angle framing prompt: If confidence drops between 0.50 and 0.70 on partial regex match, app prompts technician: 'Step 6 inches left to clear pipe obstruction'."
   },
   {
     "rank": 5,
@@ -62,6 +70,8 @@
     "confidence_score": 0.49,
     "ground_truth_confidence_contrast": "Confidence fell from 0.94 to 0.49 (0.45 delta drop)",
     "root_cause": "Severe projective foreshortening and wide-angle lens barrel distortion at the image periphery. Characters on the far right of the plate experienced 3.8x horizontal compression.",
-    "mitigation_shipped": "Homography rectification pipeline using plate border corners to de-skew projective distortion prior to feeding OCR tokenizer, restoring 88% of oblique text."
+    "mitigation_shipped": "Homography rectification pipeline using plate border corners to de-skew projective distortion prior to feeding OCR tokenizer, restoring 88% of oblique text.",
+    "image_file": "frames/frame_039_steep_oblique_angle.jpg",
+    "proposed_improvement": "Homography rectification pipeline using plate border corners to de-skew projective distortion prior to feeding OCR tokenizer, restoring 88% of oblique text."
   }
 ]
