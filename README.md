@@ -54,9 +54,33 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 - **Interactive Swagger Documentation:** `http://localhost:8000/docs`
-- **Health Check Endpoint:** `http://localhost:8000/api/v1/health`
-- **Offline Persistence Guarantee:** If MongoDB is unreachable (e.g. offline field laptop or dead-zone server), the backend automatically engages an in-memory local dictionary store (`DatabaseManager`) so field writes and reads continue without crashing.
-- **Idempotency Protection:** The batch sync endpoint (`POST /api/v1/captures/batch`) verifies `idempotency_key` headers to prevent duplicate line item creation during network reconnect retries.
+- **Health Check Endpoint:** `http://localhost:8000/api/health`
+- **Core API Endpoints:**
+  - `POST /api/jobs` — Create or update a versioned job record
+  - `GET /api/jobs` — List job records
+  - `GET /api/jobs/{job_id}` — Fetch job record by ID
+  - `POST /api/captures` — Persist an individual capture record
+  - `POST /api/extractions` — Run structured nameplate/damage/note extraction
+  - `POST /api/jobs/{job_id}/line-items` — Generate deterministic draft repair line items (`DRY-001`..`MLD-001`)
+  - `POST /api/sync` — Idempotent offline batch synchronization (`idempotency_key`)
+- **Database Configuration:** Configured via `MONGODB_URI` and `MONGODB_DB_NAME` in `backend/.env` (see `backend/.env.example`). If MongoDB is unreachable, `DatabaseManager` automatically engages an in-memory fallback so field writes continue without crashing.
+
+---
+
+## 📱 Mobile Application, SDK Registration & AI Configuration
+- **Prerequisites:** Android Studio Ladybug+ / JDK 17+, Android SDK 35 (`minSdk 28`), Node.js 18+, Python 3.10+ (for FastAPI backend).
+- **Meta DAT 1.0 SDK Registration & Permissions:**
+  - Register your app in the Meta Wearables Developer Center (`wearables.developer.meta.com`), obtain your Application ID, and declare `<queries><package android:name="com.facebook.stella" /></queries>` plus `CAMERA`, `RECORD_AUDIO`, `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT`, `INTERNET`, and `ACCESS_NETWORK_STATE` in `android/app/src/main/AndroidManifest.xml` (see `docs/SDK_INTEGRATION_REPORT.md`).
+  - `mwdat-mockdevice` is configured as `debugImplementation` in `android/app/build.gradle.kts` for hardware-free testing.
+- **Mobile Setup:** Open `android/` in Android Studio or build with `./gradlew assembleDebug` (note: local Room SQLite persistence and WorkManager background sync work offline out of the box).
+- **AI Model Configuration:** On-device OCR (`NameplateExtractor`) and heuristics (`DamageExtractor`, `NoteExtractor`) run locally; optional cloud vision refinement uses `NameplateExtractor.VisionProxyClient` pointing to the FastAPI backend (`POST /api/extractions`). **No API keys are stored in mobile code**—server keys are configured via backend environment variables only.
+- **Testing Instructions:**
+  - `npm test` (JS unit/integration suite: 21 tests)
+  - `node scripts/verify_android_build.js` (Android static build & architecture verifier: 261 checks)
+  - `node eval/run_eval.js` (44-frame evaluation benchmark)
+  - `node stretch/size_without_depth/estimator.js` (10-scene monocular size benchmark)
+  - `./gradlew testDebugUnitTest` (Android JUnit tests, requires Android SDK)
+  - `cd backend && pytest` (FastAPI backend tests, requires Python 3.10+)
 
 ---
 
@@ -142,19 +166,25 @@ Technicians wear heavy nitrile/leather work gloves, carry equipment, and crawl t
 
 ---
 
-## 📊 Evaluation Summary & Benchmarks
+## 📊 Evaluation Summary & Known Limitations
 
-Full details and data are in [EVAL_REPORT.md](file:///EVAL_REPORT.md).
+Full details and data are in [EVALUATION_REPORT.md](file:///EVALUATION_REPORT.md) and [TEST_REPORT.md](file:///TEST_REPORT.md).
 
-- **Test Set Size:** 44 Field Frames (12 Appliance Nameplates, 12 Low-Light Shots, 12 Damage Surfaces, 8 Motion Blur & Glare Edge Cases).
-- **Quality Gate Pass Rate:** **70.5% (31/44 passed)**. 13 bad frames rejected locally before wasting API tokens.
+- **Test Set Size:** 44 Annotated Frame Records (12 Nameplates, 12 Low-Light, 12 Damage Surfaces, 8 Motion Blur & Edge Cases; `images_on_disk: 0/44`).
+- **Quality Gate Pass Rate:** **70.5% (`31/44` passed)**; `13/44` rejected locally before extraction.
 - **Field Accuracy & Calibrated Confidence:**
-  - `make`: **85.0%** (Confidence drops from 0.89 to 0.43 on error)
-  - `model`: **55.0%** (Confidence drops from 0.92 to 0.64 on error)
-  - `serial_number`: **70.0%** (Confidence drops from 0.94 to 0.52 on error)
-  - `manufacture_date`: **92.9%** (Confidence drops from 0.90 to 0.45 on error)
-  - `room` / `surface` / `damage_type`: **83.3% - 100%**
-- **Five Worst Failures:** Full failure drill documented in [EVAL_REPORT.md](file:///EVAL_REPORT.md#3-the-five-worst-failures-root-causes--shipped-mitigations), covering specular glare, motion blur, unlit shadow, foreground pipe occlusion, and 75° oblique angle distortion.
+  - `make`: **85.0%** (`17/20`, conf drops 0.89 → 0.43 on error)
+  - `model`: **60.0%** (`12/20`, conf drops 0.92 → 0.61 on error)
+  - `serial_number`: **70.0%** (`14/20`, conf drops 0.94 → 0.52 on error)
+  - `manufacture_date`: **92.9%** (`13/14`, conf drops 0.90 → 0.45 on error)
+  - `room`: **83.3%** (`20/24`, conf drops 0.95 → 0.60 on error)
+  - `surface`: **95.8%** (`23/24`, conf drops 0.94 → 0.94 on error)
+  - `damage_type`: **87.5%** (`21/24`, conf drops 0.64 → 0.72 on error)
+  - `rough_size`: **100.0%** (`24/24`, conf drops 0.84 → 0.00 on error)
+- **Assumptions & Known Limitations:**
+  - Physical Meta Ray-Ban glasses hardware was unavailable; `MockDeviceKit` does not emulate HFP/PCM audio, so `AudioSourceManager` falls back to the phone mic.
+  - Monocular size estimation assumes ~1.68m eye height or visible architectural anchors (outlets/baseboards).
+  - Android Gradle compilation and Python `pytest` were not executed on this workstation (no Android SDK or Python runtime installed).
 
 ---
 
