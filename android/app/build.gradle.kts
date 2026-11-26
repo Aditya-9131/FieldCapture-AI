@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.fieldcapture.app"
-        minSdk = 28
+        minSdk = 29
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
@@ -54,6 +54,10 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 dependencies {
@@ -66,11 +70,14 @@ dependencies {
     // AndroidX & Jetpack Compose
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.activity.compose)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.graphics)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
+    implementation("androidx.compose.material:material-icons-extended")
 
     // CameraX (Local phone-camera fallback)
     implementation(libs.camerax.core)
@@ -85,6 +92,7 @@ dependencies {
 
     // Background Processing & Networking
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.work.runtime.ktx)
     implementation(libs.okhttp)
     implementation(libs.gson)
 

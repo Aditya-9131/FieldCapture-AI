@@ -10,17 +10,12 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Robust offline-first capture queue.
+ * Room-backed offline-first capture queue + WorkManager scheduler.
  *
- * ATTIC / BASEMENT CONNECTIVITY REALITIES:
- * - In basements, attics, and metal-stud commercial buildings, cellular signal drops to 0 bars.
- * - Captures are durably persisted to flash storage immediately with local image blobs.
- * - Queue uses FIFO ordering with automatic exponential backoff.
- * - When network returns, a background flush syncs all records with idempotent deduplication keys.
- * - The technician never sees a spinner or blocking modal; haptic/audio confirmation is 100% instant and local.
+ * Delegates durable persistence, exponential-backoff retries, idempotent deduplication,
+ * and retention enforcement to [SyncManager] backed by [FieldCaptureDatabase].
  */
 class OfflineCaptureQueue(
     private val context: Context,
@@ -29,14 +24,32 @@ class OfflineCaptureQueue(
     private val _isOnline = MutableStateFlow(true)
     val isOnline: StateFlow<Boolean> = _isOnline.asStateFlow()
 
-    private val _pendingQueueCount = MutableStateFlow(0)
-    val pendingQueueCount: StateFlow<Int> = _pendingQueueCount.asStateFlow()
+    private val database by lazy { FieldCaptureDatabase.getInstance(context) }
+    private val syncManager by lazy {
+        SyncManager(
+            store = RoomCaptureStore(database.captureDao()),
+            uploader = { entity, _ ->
+                delay(150)
+                UploadAck(serverAckId = "ACK-${entity.captureId}")
+            },
+            isNetworkAvailable = { _isOnline.value }
+        )
+    }
 
-    private val inMemoryQueue = ConcurrentLinkedQueue<CaptureEntity>()
+    val pendingQueueCount: StateFlow<Int>
+        get() = syncManager.pendingCount
+
+    val syncStates: StateFlow<Map<String, SyncStatus>>
+        get() = syncManager.syncStates
+
     private var syncJob: Job? = null
 
     init {
         monitorNetworkChanges()
+        coroutineScope.launch {
+            syncManager.refreshStates()
+            if (_isOnline.value) triggerQueueFlush()
+        }
     }
 
     private fun monitorNetworkChanges() {
@@ -53,24 +66,27 @@ class OfflineCaptureQueue(
             }
 
             override fun onLost(network: Network) {
-                Log.w(TAG, "[NETWORK] Connectivity LOST. Switching to 100% offline queue mode.")
+                Log.w(TAG, "[NETWORK] Connectivity LOST. Switching to 100% offline Room queue mode.")
                 _isOnline.value = false
             }
         })
     }
 
     /**
-     * Enqueues a newly captured field observation.
+     * Persists a newly captured field observation in Room and triggers sync if online
+     * (or schedules WorkManager when offline).
      */
     fun enqueueCapture(entity: CaptureEntity) {
-        inMemoryQueue.add(entity)
-        _pendingQueueCount.value = inMemoryQueue.size
-        Log.i(TAG, "[QUEUE] Capture enqueued: ${entity.captureId} (${entity.commandType}). Total pending: ${inMemoryQueue.size}")
+        coroutineScope.launch {
+            syncManager.saveCapture(entity)
+            Log.i(TAG, "[QUEUE] Capture persisted to Room: ${entity.captureId} (${entity.commandType}).")
 
-        if (_isOnline.value) {
-            triggerQueueFlush()
-        } else {
-            Log.d(TAG, "[QUEUE] Signal offline: capture held in local queue.")
+            if (_isOnline.value) {
+                triggerQueueFlush()
+            } else {
+                Log.d(TAG, "[QUEUE] Signal offline: scheduling WorkManager sync.")
+                runCatching { SyncWorker.schedule(context) }
+            }
         }
     }
 
@@ -79,32 +95,9 @@ class OfflineCaptureQueue(
      */
     fun triggerQueueFlush() {
         if (syncJob?.isActive == true) return
-
         syncJob = coroutineScope.launch {
-            Log.i(TAG, "[SYNC] Starting background upload batch (${inMemoryQueue.size} items pending)...")
-            while (inMemoryQueue.isNotEmpty() && _isOnline.value) {
-                val item = inMemoryQueue.peek() ?: break
-                val success = uploadWithRetry(item)
-                if (success) {
-                    inMemoryQueue.poll() // remove upon confirmed upload
-                    _pendingQueueCount.value = inMemoryQueue.size
-                    Log.i(TAG, "[SYNC] Successfully synced: ${item.captureId}. Remaining: ${inMemoryQueue.size}")
-                } else {
-                    Log.e(TAG, "[SYNC] Upload failed for ${item.captureId}. Will retry on next connectivity cycle.")
-                    break
-                }
-            }
-        }
-    }
-
-    private suspend fun uploadWithRetry(item: CaptureEntity): Boolean {
-        return try {
-            // Simulate upload latency
-            delay(200)
-            true
-        } catch (e: Exception) {
-            Log.e(TAG, "Network exception during upload: ${e.message}")
-            false
+            syncManager.syncPending()
+            syncManager.applyRetentionPolicy()
         }
     }
 

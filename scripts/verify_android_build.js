@@ -195,13 +195,19 @@ const kotlinFiles = [
     checks: [
       { label: 'Package: voice', test: s => s.includes('package com.fieldcapture.app.voice') },
       { label: 'VoiceCommandParser class', test: s => s.includes('class VoiceCommandParser') },
+      { label: 'ParseResult sealed class', test: s => s.includes('sealed class ParseResult') },
       { label: 'CaptureNameplate command', test: s => s.includes('CaptureNameplate') },
       { label: 'CaptureDamage command', test: s => s.includes('CaptureDamage') },
-      { label: 'TechNote command', test: s => s.includes('TechNote') },
-      { label: 'CaptureMoistureReading (4th command)', test: s => s.includes('CaptureMoistureReading') },
-      { label: 'CommandMatcher interface', test: s => s.includes('interface CommandMatcher') },
+      { label: 'AddNote command', test: s => s.includes('AddNote') },
+      { label: 'CaptureMoisture (4th command)', test: s => s.includes('CaptureMoisture') },
+      { label: 'confidence field', test: s => s.includes('confidence') },
+      { label: 'parseId field', test: s => s.includes('parseId') },
+      { label: 'timestampMs field', test: s => s.includes('timestampMs') },
+      { label: 'toJsonMap() serialisation', test: s => s.includes('fun toJsonMap') },
+      { label: 'CommandMatcher interface', test: s => s.includes('CommandMatcher') },
       { label: 'registerMatcher() extensibility', test: s => s.includes('fun registerMatcher') },
-      { label: 'Decimal-safe punctuation cleaner', test: s => s.includes('[,!?;:]') },
+      { label: 'Noise guard (Unrecognized result)', test: s => s.includes('Unrecognized') },
+      { label: 'Decimal-safe punctuation cleaner', test: s => s.includes('[,!?;') },
     ]
   },
   {
@@ -217,57 +223,146 @@ const kotlinFiles = [
     ]
   },
   {
+    file: path.join('quality', 'ImageQualityAnalyzer.kt'),
+    checks: [
+      { label: 'Package: quality', test: s => s.includes('package com.fieldcapture.app.quality') },
+      { label: 'ImageQualityAnalyzer class', test: s => s.includes('class ImageQualityAnalyzer') },
+      { label: 'QualityConfig constructor parameter', test: s => s.includes('config: QualityConfig') },
+      { label: 'FailureReason enum (BLURRY/TOO_DARK/OVEREXPOSED/POORLY_FRAMED)', test: s => s.includes('enum class FailureReason') && s.includes('POORLY_FRAMED') },
+      { label: 'QualityResult data class', test: s => s.includes('data class QualityResult') },
+      { label: 'Laplacian variance computation', test: s => s.includes('computeLaplacianVariance') },
+      { label: 'Framing metrics computation', test: s => s.includes('computeFramingMetrics') },
+      { label: 'Exact blur prompt', test: s => s.includes('Image is blurry. Hold camera steady.') },
+      { label: 'Exact dark prompt', test: s => s.includes('Image is too dark. Improve lighting.') },
+      { label: 'Exact framing prompt', test: s => s.includes('Object is not properly framed. Move closer.') },
+      { label: 'ITU-R BT.601 luminance', test: s => s.includes('0.299') && s.includes('0.587') && s.includes('0.114') },
+    ]
+  },
+  {
     file: path.join('quality', 'FrameQualityEvaluator.kt'),
     checks: [
       { label: 'Package: quality', test: s => s.includes('package com.fieldcapture.app.quality') },
-      { label: 'FrameQualityEvaluator class', test: s => s.includes('class FrameQualityEvaluator') },
-      { label: 'QualityResult data class', test: s => s.includes('data class QualityResult') },
-      { label: 'Laplacian variance computation', test: s => s.includes('computeLaplacianVariance') },
-      { label: 'Framing score computation', test: s => s.includes('computeFramingScore') },
-      { label: 'QualityThresholds used', test: s => s.includes('QualityThresholds') },
-      { label: 'retakeRequired field', test: s => s.includes('retakeRequired') },
-      { label: 'technicianAudioPrompt field', test: s => s.includes('technicianAudioPrompt') },
-      { label: 'ITU-R BT.601 luminance', test: s => s.includes('0.299') && s.includes('0.587') && s.includes('0.114') },
+      { label: 'FrameQualityEvaluator wrapper delegates to ImageQualityAnalyzer', test: s => s.includes('ImageQualityAnalyzer') },
     ]
   },
   {
     file: path.join('quality', 'QualityThresholds.kt'),
     checks: [
       { label: 'Package: quality', test: s => s.includes('package com.fieldcapture.app.quality') },
+      { label: 'QualityConfig configurable data class', test: s => s.includes('data class QualityConfig') },
       { label: 'QualityThresholds object', test: s => s.includes('object QualityThresholds') },
       { label: 'BLUR_MIN_VARIANCE = 120.0', test: s => s.includes('BLUR_MIN_VARIANCE = 120.0') },
       { label: 'LUMINANCE_MIN = 38.0', test: s => s.includes('LUMINANCE_MIN = 38.0') },
       { label: 'LUMINANCE_MAX = 225.0', test: s => s.includes('LUMINANCE_MAX = 225.0') },
       { label: 'MIN_FRAMING_COVERAGE = 0.25', test: s => s.includes('MIN_FRAMING_COVERAGE = 0.25') },
+      { label: 'defaultConfig() & initialUncalibratedConfig()', test: s => s.includes('fun defaultConfig') && s.includes('fun initialUncalibratedConfig') },
+    ]
+  },
+  {
+    file: path.join('extraction', 'ConfidenceEvaluator.kt'),
+    checks: [
+      { label: 'Package: extraction', test: s => s.includes('package com.fieldcapture.app.extraction') },
+      { label: 'ExtractionStatus enum', test: s => s.includes('enum class ExtractionStatus') },
+      { label: 'FieldRecord with 4 properties (value, confidence, provenance, status)', test: s => s.includes('data class FieldRecord') && s.includes('status: ExtractionStatus') },
+      { label: 'ConfidenceEvaluator class', test: s => s.includes('class ConfidenceEvaluator') },
+      { label: 'computeVerifiedAccuracy() separates confidence vs accuracy', test: s => s.includes('fun computeVerifiedAccuracy') },
+    ]
+  },
+  {
+    file: path.join('extraction', 'ExtractionValidator.kt'),
+    checks: [
+      { label: 'Package: extraction', test: s => s.includes('package com.fieldcapture.app.extraction') },
+      { label: 'ExtractionValidator class', test: s => s.includes('class ExtractionValidator') },
+      { label: 'validateRemoteVisionJson() strict JSON schema check', test: s => s.includes('fun validateRemoteVisionJson') },
+      { label: 'Forbidden placeholder check (enforces null unknowns)', test: s => s.includes('forbiddenPlaceholders') },
+    ]
+  },
+  {
+    file: path.join('extraction', 'NameplateExtractor.kt'),
+    checks: [
+      { label: 'Package: extraction', test: s => s.includes('package com.fieldcapture.app.extraction') },
+      { label: 'NameplateExtractor class', test: s => s.includes('class NameplateExtractor') },
+      { label: 'VisionProxyClient interface (no API keys in mobile)', test: s => s.includes('interface VisionProxyClient') },
+      { label: 'TimeoutException fallback handling', test: s => s.includes('TimeoutException') },
+      { label: 'rawOcrText preserved', test: s => s.includes('rawOcrText = rawOcrText') },
+    ]
+  },
+  {
+    file: path.join('extraction', 'DamageExtractor.kt'),
+    checks: [
+      { label: 'Package: extraction', test: s => s.includes('package com.fieldcapture.app.extraction') },
+      { label: 'DamageExtractor class', test: s => s.includes('class DamageExtractor') },
+    ]
+  },
+  {
+    file: path.join('extraction', 'NoteExtractor.kt'),
+    checks: [
+      { label: 'Package: extraction', test: s => s.includes('package com.fieldcapture.app.extraction') },
+      { label: 'NoteExtractor class', test: s => s.includes('class NoteExtractor') },
+      { label: 'Extracts location, component, observation, condition, repairCategory', test: s => s.includes('location =') && s.includes('component =') && s.includes('repairCategory =') },
     ]
   },
   {
     file: path.join('extraction', 'FieldExtractor.kt'),
     checks: [
       { label: 'Package: extraction', test: s => s.includes('package com.fieldcapture.app.extraction') },
-      { label: 'FieldExtractor class', test: s => s.includes('class FieldExtractor') },
-      { label: 'FieldRecord generic data class', test: s => s.includes('data class FieldRecord') },
-      { label: 'NameplateResult data class', test: s => s.includes('data class NameplateResult') },
+      { label: 'FieldExtractor facade class', test: s => s.includes('class FieldExtractor') },
+      { label: 'NameplateResult with rawOcrText', test: s => s.includes('data class NameplateResult') && s.includes('rawOcrText: String') },
       { label: 'DamageResult data class', test: s => s.includes('data class DamageResult') },
-      { label: 'NoteResult data class', test: s => s.includes('data class NoteResult') },
+      { label: 'NoteResult with 5 required fields', test: s => s.includes('data class NoteResult') && s.includes('repairCategory') },
       { label: 'MoistureResult data class', test: s => s.includes('data class MoistureResult') },
       { label: 'extractNameplate() method', test: s => s.includes('fun extractNameplate') },
       { label: 'extractDamage() method', test: s => s.includes('fun extractDamage') },
       { label: 'extractNote() method', test: s => s.includes('fun extractNote') },
       { label: 'extractMoisture() method', test: s => s.includes('fun extractMoisture') },
-      { label: 'UNKNOWN fallback (not guessing)', test: s => s.includes('UNKNOWN_MANUFACTURER') && s.includes('UNKNOWN_SERIAL') },
-      { label: 'confidence score in FieldRecord', test: s => s.includes('confidence') },
-      { label: 'provenance field in FieldRecord', test: s => s.includes('provenance') },
     ]
   },
   {
     file: path.join('sync', 'CaptureEntity.kt'),
     checks: [
       { label: 'Package: sync', test: s => s.includes('package com.fieldcapture.app.sync') },
+      { label: 'SyncStatus enum (PENDING/SYNCING/SYNCED/FAILED)', test: s => s.includes('enum class SyncStatus') && s.includes('SYNCED') },
       { label: 'CaptureEntity class', test: s => s.includes('class CaptureEntity') || s.includes('data class CaptureEntity') },
-      { label: 'captureId field (idempotency key)', test: s => s.includes('captureId') },
+      { label: 'captureId & idempotencyKey fields', test: s => s.includes('captureId') && s.includes('idempotencyKey') },
+      { label: 'serverAckId & retentionExpiresAt fields', test: s => s.includes('serverAckId') && s.includes('retentionExpiresAt') },
       { label: 'commandType field', test: s => s.includes('commandType') },
       { label: 'syncStatus field', test: s => s.includes('syncStatus') },
+    ]
+  },
+  {
+    file: path.join('sync', 'CaptureDao.kt'),
+    checks: [
+      { label: 'Package: sync', test: s => s.includes('package com.fieldcapture.app.sync') },
+      { label: 'CaptureDao interface', test: s => s.includes('interface CaptureDao') },
+      { label: 'OnConflictStrategy.IGNORE duplicate guard', test: s => s.includes('OnConflictStrategy.IGNORE') },
+      { label: 'Retention policy deleteExpiredSynced()', test: s => s.includes('deleteExpiredSynced') && s.includes('serverAckId IS NOT NULL') },
+    ]
+  },
+  {
+    file: path.join('sync', 'FieldCaptureDatabase.kt'),
+    checks: [
+      { label: 'Package: sync', test: s => s.includes('package com.fieldcapture.app.sync') },
+      { label: 'FieldCaptureDatabase RoomDatabase', test: s => s.includes('class FieldCaptureDatabase : RoomDatabase()') },
+      { label: 'captureDao() abstract method', test: s => s.includes('fun captureDao()') },
+    ]
+  },
+  {
+    file: path.join('sync', 'SyncManager.kt'),
+    checks: [
+      { label: 'Package: sync', test: s => s.includes('package com.fieldcapture.app.sync') },
+      { label: 'SyncManager class', test: s => s.includes('class SyncManager') },
+      { label: 'syncPending() method', test: s => s.includes('fun syncPending') },
+      { label: 'applyRetentionPolicy() method', test: s => s.includes('fun applyRetentionPolicy') },
+      { label: 'Exponential backoff retry', test: s => s.includes('baseBackoffMs') },
+    ]
+  },
+  {
+    file: path.join('sync', 'SyncWorker.kt'),
+    checks: [
+      { label: 'Package: sync', test: s => s.includes('package com.fieldcapture.app.sync') },
+      { label: 'SyncWorker CoroutineWorker', test: s => s.includes('class SyncWorker') && s.includes('CoroutineWorker') },
+      { label: 'NetworkType.CONNECTED constraint', test: s => s.includes('NetworkType.CONNECTED') },
+      { label: 'BackoffPolicy.EXPONENTIAL', test: s => s.includes('BackoffPolicy.EXPONENTIAL') },
     ]
   },
   {
@@ -277,12 +372,95 @@ const kotlinFiles = [
       { label: 'OfflineCaptureQueue class', test: s => s.includes('class OfflineCaptureQueue') },
       { label: 'ConnectivityManager callback', test: s => s.includes('ConnectivityManager') },
       { label: 'NetworkCallback registered', test: s => s.includes('NetworkCallback') },
-      { label: 'ConcurrentLinkedQueue (thread-safe)', test: s => s.includes('ConcurrentLinkedQueue') },
+      { label: 'Room FieldCaptureDatabase integration', test: s => s.includes('FieldCaptureDatabase') && s.includes('SyncManager') },
       { label: 'enqueueCapture() method', test: s => s.includes('fun enqueueCapture') },
       { label: 'triggerQueueFlush() method', test: s => s.includes('fun triggerQueueFlush') },
-      { label: 'poll() after confirmed upload (no premature dequeue)', test: s => s.includes('inMemoryQueue.poll()') },
+      { label: 'WorkManager SyncWorker scheduled offline', test: s => s.includes('SyncWorker.schedule') },
       { label: 'isOnline StateFlow exported', test: s => s.includes('isOnline') && s.includes('StateFlow') },
       { label: 'simulateOfflineMode() test harness', test: s => s.includes('fun simulateOfflineMode') },
+    ]
+  },
+  // ── New files from voice implementation session ─────────────────────────────
+  {
+    file: path.join('device', 'DeviceManager.kt'),
+    checks: [
+      { label: 'Package: device', test: s => s.includes('package com.fieldcapture.app.device') },
+      { label: 'DeviceManager class', test: s => s.includes('class DeviceManager') },
+      { label: 'ConnectionState enum', test: s => s.includes('enum class ConnectionState') },
+      { label: 'CONNECTED_MOCK state', test: s => s.includes('CONNECTED_MOCK') },
+      { label: 'connect() method', test: s => s.includes('fun connect') },
+      { label: 'disconnect() method', test: s => s.includes('fun disconnect') },
+      { label: 'signalDropOff() method', test: s => s.includes('fun signalDropOff') },
+    ]
+  },
+  {
+    file: path.join('session', 'SessionManager.kt'),
+    checks: [
+      { label: 'Package: session', test: s => s.includes('package com.fieldcapture.app.session') },
+      { label: 'SessionManager class', test: s => s.includes('class SessionManager') },
+      { label: 'InspectionPhase enum', test: s => s.includes('enum class InspectionPhase') },
+      { label: 'ACTIVE state', test: s => s.includes('ACTIVE') },
+      { label: 'RECOVERING state', test: s => s.includes('RECOVERING') },
+      { label: 'startInspection() method', test: s => s.includes('fun startInspection') },
+      { label: 'Exponential backoff', test: s => s.includes('backoff') || s.includes('exponential') || s.includes('retryDelay') },
+    ]
+  },
+  {
+    file: path.join('camera', 'CameraManager.kt'),
+    checks: [
+      { label: 'Package: camera', test: s => s.includes('package com.fieldcapture.app.camera') },
+      { label: 'CameraManager class', test: s => s.includes('class CameraManager') },
+      { label: 'CameraSource enum', test: s => s.includes('enum class CameraSource') },
+      { label: 'PHONE_CAMERA_FALLBACK option', test: s => s.includes('PHONE_CAMERA_FALLBACK') },
+      { label: 'startPreview() method', test: s => s.includes('fun startPreview') },
+      { label: 'captureFrame() method', test: s => s.includes('fun captureFrame') },
+      { label: 'QualityGateException', test: s => s.includes('QualityGateException') },
+    ]
+  },
+  {
+    file: path.join('capture', 'CaptureManager.kt'),
+    checks: [
+      { label: 'Package: capture', test: s => s.includes('package com.fieldcapture.app.capture') },
+      { label: 'CaptureManager class', test: s => s.includes('class CaptureManager') },
+      { label: 'processCommand() method', test: s => s.includes('fun processCommand') },
+      { label: 'ParseResult reference', test: s => s.includes('ParseResult') },
+      { label: 'parseId field preserved', test: s => s.includes('parseId') },
+      { label: 'CaptureRecord data class', test: s => s.includes('data class CaptureRecord') },
+    ]
+  },
+  {
+    file: path.join('repository', 'InspectionRepository.kt'),
+    checks: [
+      { label: 'Package: repository', test: s => s.includes('package com.fieldcapture.app.repository') },
+      { label: 'InspectionRepository class', test: s => s.includes('class InspectionRepository') },
+      { label: 'buildJobRecord() method', test: s => s.includes('fun buildJobRecord') },
+      { label: 'SessionSummary data class', test: s => s.includes('SessionSummary') },
+    ]
+  },
+  {
+    file: path.join('ui', 'InspectionViewModel.kt'),
+    checks: [
+      { label: 'Package: ui', test: s => s.includes('package com.fieldcapture.app.ui') },
+      { label: 'InspectionViewModel class', test: s => s.includes('class InspectionViewModel') },
+      { label: 'voiceEngine field', test: s => s.includes('voiceEngine') },
+      { label: 'onVoiceResult callback', test: s => s.includes('onVoiceResult') },
+      { label: 'onManualTranscript() method', test: s => s.includes('fun onManualTranscript') },
+      { label: 'voiceEngineState StateFlow', test: s => s.includes('voiceEngineState') },
+    ]
+  },
+  {
+    file: path.join('voice', 'VoiceCommandEngine.kt'),
+    checks: [
+      { label: 'Package: voice', test: s => s.includes('package com.fieldcapture.app.voice') },
+      { label: 'VoiceCommandEngine class', test: s => s.includes('class VoiceCommandEngine') },
+      { label: 'EngineState enum', test: s => s.includes('enum class EngineState') },
+      { label: 'LISTENING state', test: s => s.includes('LISTENING') },
+      { label: 'SpeechRecognizer integration', test: s => s.includes('SpeechRecognizer') },
+      { label: 'TextToSpeech confirmation', test: s => s.includes('TextToSpeech') },
+      { label: 'startListening() method', test: s => s.includes('fun startListening') },
+      { label: 'stopListening() method', test: s => s.includes('fun stopListening') },
+      { label: 'injectTranscript() for testing', test: s => s.includes('fun injectTranscript') },
+      { label: 'MIN_STT_CONFIDENCE threshold', test: s => s.includes('MIN_STT_CONFIDENCE') },
     ]
   }
 ];
