@@ -30,7 +30,8 @@ class LineItemEngine {
 
         // 1. Process Water Heater / Appliance Captures
         for ((capId, np) in nameplates) {
-            if (np.equipmentType == "water_heater" || np.equipmentType == "dishwasher") {
+            val eqType = np.equipmentType.value
+            if (eqType == "water_heater" || eqType == "dishwasher") {
                 // Detach & Reset
                 items.add(
                     LineItem(
@@ -72,7 +73,7 @@ class LineItemEngine {
         val ceilingCaptureIds = mutableListOf<String>()
 
         for ((capId, dmg) in damages) {
-            val s = dmg.surface.value.lowercase()
+            val s = dmg.surface.value?.lowercase() ?: ""
             if (s.contains("wall")) {
                 totalWallLinearFt += dmg.widthFt
                 wallCaptureIds.add(capId)
@@ -201,7 +202,7 @@ class LineItemEngine {
 
         // 3. Process Technician Notes (e.g. Soft Subfloor / Mold)
         for ((capId, note) in notes) {
-            if (note.observationType == "soft_subfloor") {
+            if (note.observationType.value == "soft_subfloor") {
                 val subfloorSqFt = 48.0 // 4x12 section
                 items.add(
                     LineItem(
@@ -216,7 +217,7 @@ class LineItemEngine {
                         rationale = "Tech note confirmed soft subfloor near cabinet with structural delamination"
                     )
                 )
-            } else if (note.observationType == "mold_growth") {
+            } else if (note.observationType.value == "mold_growth") {
                 items.add(
                     LineItem(
                         lineItemId = "LINE-${String.format("%03d", counter++)}",
@@ -228,6 +229,20 @@ class LineItemEngine {
                         totalPriceUsd = 320.00,
                         derivedFromCaptures = listOf(capId),
                         rationale = "Contain active mold spores during demolition per IICRC S520"
+                    )
+                )
+            } else if (note.observationType.value == "water_leak") {
+                items.add(
+                    LineItem(
+                        lineItemId = "LINE-${String.format("%03d", counter++)}",
+                        code = "PLM-STOP-LEAK",
+                        description = "Emergency plumbing leak stop / shut off water source",
+                        quantity = 1.0,
+                        unit = "unit",
+                        unitPriceUsd = 125.00,
+                        totalPriceUsd = 125.00,
+                        derivedFromCaptures = listOf(capId),
+                        rationale = "Tech note indicated active water leak"
                     )
                 )
             }
