@@ -8,6 +8,8 @@
 
 FieldCapture is an enterprise-grade Android application designed specifically for **Property Restoration and Insurance Mitigation Companies**. It leverages the **Meta Wearables DAT 1.0 SDK** to turn a technician's physical walk-through into a structured job record and draft estimate with **zero phone touches**.
 
+![FieldCapture App Screenshot](docs/assets/app_screenshot.png)
+
 ---
 
 ## 🏢 The Business Need & Solution
