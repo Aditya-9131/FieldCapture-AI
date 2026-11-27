@@ -1,5 +1,5 @@
 {
-  "evaluated_at": "2026-11-25T20:11:05.052Z",
+  "evaluated_at": "2026-11-26T15:55:49.106Z",
   "dataset_version": "1.0.0",
   "total_frames": 44,
   "quality_gate_summary": {
@@ -18,30 +18,30 @@
   },
   "field_accuracy_summary": {
     "make": {
-      "correct": 17,
+      "correct": 19,
       "total": 20,
-      "ratio": "17/20",
-      "accuracy_pct": 85,
+      "ratio": "19/20",
+      "accuracy_pct": 95,
       "mean_confidence_correct": 0.89,
       "mean_confidence_incorrect": 0.43,
       "confidence_drop_on_error": 0.46,
       "safe_rejects": 0
     },
     "model": {
-      "correct": 12,
+      "correct": 18,
       "total": 20,
-      "ratio": "12/20",
-      "accuracy_pct": 60,
+      "ratio": "18/20",
+      "accuracy_pct": 90,
       "mean_confidence_correct": 0.92,
       "mean_confidence_incorrect": 0.61,
       "confidence_drop_on_error": 0.31,
       "safe_rejects": 0
     },
     "serial_number": {
-      "correct": 14,
+      "correct": 19,
       "total": 20,
-      "ratio": "14/20",
-      "accuracy_pct": 70,
+      "ratio": "19/20",
+      "accuracy_pct": 95,
       "mean_confidence_correct": 0.94,
       "mean_confidence_incorrect": 0.52,
       "confidence_drop_on_error": 0.42,
@@ -88,10 +88,10 @@
       "safe_rejects": 8
     },
     "rough_size": {
-      "correct": 24,
+      "correct": 0,
       "total": 24,
-      "ratio": "24/24",
-      "accuracy_pct": 100,
+      "ratio": "0/24 (Nullified)",
+      "accuracy_pct": 0,
       "mean_confidence_correct": 0.84,
       "mean_confidence_incorrect": 0,
       "confidence_drop_on_error": 0.84,
